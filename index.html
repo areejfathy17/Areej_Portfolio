@@ -417,6 +417,7 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 .cv-excel{background:linear-gradient(135deg,#065f46,#10b981)}
 .cv-sql{background:linear-gradient(135deg,#0f766e,#2dd4bf)}
 .cv-tableau{background:linear-gradient(135deg,#3f6212,#a3e635)}
+.cv-appsscript{background:linear-gradient(135deg,#1e3a5f,#2a9d8f)}
 .cv-python{background:linear-gradient(135deg,#713f12,#facc15)}
 .card .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
 .card .kind{font-family:var(--f-mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-2);margin-bottom:9px}
@@ -958,6 +959,7 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
         <button data-f="sql">SQL &amp; BI</button>
         <button data-f="tableau">Tableau</button>
         <button data-f="python">Python</button>
+        <button data-f="appsscript">Apps Script</button>
       </div>
     </div>
 
@@ -966,6 +968,25 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
       <div class="proj-group">
         <div class="proj-subhead reveal"><h3>Freelance Projects</h3><span class="line"></span><span class="tag">Real clients</span></div>
         <div class="proj-grid">
+
+          <!-- Clothing Inventory web app (Apps Script, 4-image slider) -->
+          <article class="card reveal" data-cat="appsscript">
+            <div class="shot cv-appsscript" data-switch>
+              <img class="sw-img on" src="assets/clothing-stock.jpg" alt="Stock and balances screen" loading="lazy" onerror="this.remove()">
+              <img class="sw-img" src="assets/clothing-issue.jpg" alt="Issue form with live balance check" loading="lazy" onerror="this.remove()">
+              <img class="sw-img" src="assets/clothing-permissions.jpg" alt="Permission templates" loading="lazy" onerror="this.remove()">
+              <img class="sw-img" src="assets/clothing-login.jpg" alt="Secure login" loading="lazy" onerror="this.remove()">
+              <span class="flag">Latest delivery · Khamsat</span>
+              <button class="sw-arrow sw-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+              <span class="sw-dots"><i class="on"></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="body"><div class="kind">Web App · Apps Script</div><h3>Clothing Inventory Management System</h3><p>Secure multi-user Arabic web app for a care facility in Saudi Arabia, with Google Sheets as the database. It includes password login with PBKDF2 hashing, roles and permission templates, and items with dynamic sizes. Receiving and issuing check the available balance before saving, and there are period reports, a balance integrity check and an audit log. Covered by 240+ automated tests. I led requirements, design decisions, testing and delivery.</p><div class="tech"><span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Automated tests</span></div>
+              <div class="card-actions">
+                <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Clothing-Inventory-System" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+              </div>
+            </div>
+          </article>
 
           <!-- Construction Workforce & Project Cost Analytics (4-image slider) -->
           <article class="card reveal" data-cat="excel">
