@@ -440,6 +440,13 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 /* two-image auto-switcher (exam system) */
 .card .shot .sw-img{opacity:0;transition:opacity .9s var(--ease)}
 .card .shot .sw-img.on{opacity:1}
+/* slow zoom on project images (Ken Burns) */
+@keyframes kbZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (prefers-reduced-motion: no-preference){
+  .card .shot .sw-img.on{animation:kbZoom 4.2s ease-out both;transform-origin:50% 0}
+  .card .shot:not([data-switch]) img{animation:kbZoom 9s ease-in-out infinite alternate;transform-origin:50% 0}
+}
+
 .card .shot .sw-dots{position:absolute;bottom:10px;left:12px;z-index:3;display:flex;gap:6px}
 .card .shot .sw-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .3s var(--ease),transform .3s var(--ease)}
 .card .shot .sw-dots i.on{background:#fff;transform:scale(1.25)}
@@ -966,12 +973,14 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
             <div class="shot cv-excel" data-switch>
               <img class="sw-img on" src="assets/hr-dashboard.jpg" alt="Live HR dashboard with year filter" loading="lazy" onerror="this.remove()">
               <img class="sw-img" src="assets/hr-main-menu.jpg" alt="Main menu" loading="lazy" onerror="this.remove()">
-              <img class="sw-img" src="assets/hr-status-form.jpg" alt="Edit with confirmation" loading="lazy" onerror="this.remove()">
-              <img class="sw-img" src="assets/hr-validation.jpg" alt="Duplicate leave blocked" loading="lazy" onerror="this.remove()">
+              <img class="sw-img" src="assets/hr-status-form.jpg" alt="Employee status form" loading="lazy" onerror="this.remove()">
+              <img class="sw-img" src="assets/hr-violations-form.jpg" alt="Monthly violations form" loading="lazy" onerror="this.remove()">
+              <img class="sw-img" src="assets/hr-leaves-form.jpg" alt="Leaves form with edit confirmation" loading="lazy" onerror="this.remove()">
+              <img class="sw-img" src="assets/hr-audit-log.jpg" alt="Audit log of every change" loading="lazy" onerror="this.remove()">
               <span class="flag">Client project · Excel VBA</span>
               <button class="sw-arrow sw-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
               <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-              <span class="sw-dots"><i class="on"></i><i></i><i></i><i></i></span>
+              <span class="sw-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
             </div>
             <div class="body"><div class="kind">Excel · VBA · Dashboard</div><h3>HR Management System (Excel VBA)</h3><p>Arabic HR system in Excel for a healthcare organization in Saudi Arabia. Three VBA forms manage employee status, violations and leaves, with search by ID or name, add, edit and delete with confirmation, input validation and duplicate blocking. Data sheets are protected, every change is written to an audit log, and a live dashboard built on formulas updates with the data and filters by year. Shown here with sample data.</p><div class="tech"><span>Excel</span><span>VBA</span><span>UserForms</span><span>Formulas</span></div>
               <div class="card-actions">
@@ -1363,7 +1372,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     }
     function next(){ i = (i + 1) % imgs.length; show(i); }
     function prev(){ i = (i - 1 + imgs.length) % imgs.length; show(i); }
-    function restart(){ if (timer) clearInterval(timer); if (!reduce) timer = setInterval(next, 3400); }
+    function restart(){ if (timer) clearInterval(timer); timer = setInterval(next, reduce ? 5000 : 3400); }
     restart();
     dots.forEach(function(d,k){
       d.style.cursor = 'pointer';
