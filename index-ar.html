@@ -601,13 +601,25 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 .fl-tab.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px rgba(16,185,129,.5)}
 .fl-panel{display:none}
 .fl-panel.active{display:block}
-.fl-carousel{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border-hi);background:var(--surface);box-shadow:var(--shadow-sm)}
-.fl-track{display:flex;flex-wrap:nowrap; direction:ltr;transition:transform .6s var(--ease)}
-.fl-slide{flex:0 0 100%;display:grid;grid-template-columns:1fr;padding:clamp(20px,3vw,34px);gap:20px}
-.fl-slide img{width:100%;border-radius:var(--r-md);border:1px solid var(--border);display:block}
-.fl-dots{display:flex;justify-content:center;gap:7px;padding:0 0 22px}
+/* Reviews carousel: several cards per view, arrows inside */
+.fl-carousel{position:relative;border-radius:var(--r-lg);border:1px solid var(--border-hi);background:var(--surface);box-shadow:var(--shadow-sm);padding:clamp(16px,2.4vw,26px) clamp(16px,2.4vw,26px) 8px}
+.fl-viewport{overflow:hidden;margin:0 -8px}
+.fl-track{display:flex;flex-wrap:nowrap;align-items:center;transition:transform .6s var(--ease)}
+.fl-slide{flex:0 0 33.3333%;padding:0 8px;box-sizing:border-box}
+.fl-slide figure{margin:0;position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border);background:#2d2d2d;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.fl-slide figure:hover{transform:translateY(-4px);border-color:var(--brand-2);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.fl-slide img{width:100%;height:auto;display:block}
+.fl-new{position:absolute;top:10px;left:10px;font-family:var(--f-mono);font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--grad);padding:4px 10px;border-radius:var(--r-pill)}
+.fl-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 0 10px}
+.fl-dots{display:flex;gap:7px;flex-wrap:wrap}
 .fl-dots i{width:8px;height:8px;border-radius:50%;background:var(--border-hi);cursor:pointer;transition:all .3s var(--ease)}
 .fl-dots i.on{background:var(--brand-2);transform:scale(1.3)}
+.fl-nav{display:flex;gap:8px}
+.fl-arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--border-hi);background:var(--bg-alt,rgba(0,0,0,.3));color:var(--text);font-size:15px;cursor:pointer;display:grid;place-items:center;transition:all .25s var(--ease)}
+.fl-arrow:hover{background:var(--grad);color:#fff;border-color:transparent}
+.fl-arrow[disabled]{opacity:.35;cursor:default;background:transparent;color:var(--muted)}
+.fl-all{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-family:var(--f-mono);font-size:.8rem;font-weight:600;color:var(--brand-2);text-decoration:none}
+.fl-all:hover{text-decoration:underline}
 .fl-empty{padding:60px 30px;text-align:center;color:var(--muted)}
 .fl-empty .fl-badge{
   display:inline-flex;align-items:center;gap:9px;font-family:var(--f-mono);font-size:.72rem;font-weight:600;
@@ -616,47 +628,8 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 }
 .fl-empty .fl-badge .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
 .fl-empty p{max-width:44ch;margin:0 auto;font-size:1rem}
-@media(max-width:760px){.fl-slide{padding:16px}}
-.fl-carousel{
-  position:relative;
-}
-
-.fl-arrow{
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  width:44px;
-  height:44px;
-  border:none;
-  border-radius:50%;
-  cursor:pointer;
-
-  background:rgba(0,0,0,.55);
-  color:#fff;
-  font-size:22px;
-  font-weight:bold;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  z-index:10;
-
-  transition:.3s ease;
-}
-
-.fl-arrow:hover{
-  background:rgba(0,0,0,.8);
-  transform:translateY(-50%) scale(1.08);
-}
-
-.fl-prev{
-  left:12px;
-}
-
-.fl-next{
-  right:12px;
-}
+@media(max-width:1060px){.fl-slide{flex-basis:50%}}
+@media(max-width:640px){.fl-slide{flex-basis:100%}}
 /* ============================================================
    REVEAL ANIMATION
    ============================================================ */
@@ -1209,64 +1182,52 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
     <!-- Khamsat -->
     <div class="fl-panel active" data-panel="khamsat">
       <div class="fl-carousel reveal d1">
-        <div class="fl-track">
-          
-          <div class="fl-slide"><img src="assets/review-khamsat-1.png" loading="lazy" alt="Khamsat Review 1"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-2.png" loading="lazy" alt="Khamsat Review 2"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-3.png" loading="lazy" alt="Khamsat Review 3"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-4.png" loading="lazy" alt="Khamsat Review 4"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-5.png" loading="lazy" alt="Khamsat Review 5"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-6.png" loading="lazy" alt="Khamsat Review 6"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-7.png" loading="lazy" alt="Khamsat Review 7"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-8.png" loading="lazy" alt="Khamsat Review 8"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-9.png" loading="lazy" alt="Khamsat Review 9"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-10.png.png" loading="lazy" alt="Khamsat Review 10"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-11.png" loading="lazy" alt="Khamsat Review 11"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-12.png" loading="lazy" alt="Khamsat Review 12"></div>
-          <div class="fl-slide"><img src="assets/review-khamsat-13.png" loading="lazy" alt="Khamsat Review 13"></div>
-
+        <div class="fl-viewport">
+          <div class="fl-track">
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-14.png" loading="lazy" alt="تقييم على خمسات 1"><span class="fl-new">الأحدث</span></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-1.png" loading="lazy" alt="تقييم على خمسات 2"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-2.png" loading="lazy" alt="تقييم على خمسات 3"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-3.png" loading="lazy" alt="تقييم على خمسات 4"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-4.png" loading="lazy" alt="تقييم على خمسات 5"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-5.png" loading="lazy" alt="تقييم على خمسات 6"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-6.png" loading="lazy" alt="تقييم على خمسات 7"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-7.png" loading="lazy" alt="تقييم على خمسات 8"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-8.png" loading="lazy" alt="تقييم على خمسات 9"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-9.png" loading="lazy" alt="تقييم على خمسات 10"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-10.png.png" loading="lazy" alt="تقييم على خمسات 11"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-11.png" loading="lazy" alt="تقييم على خمسات 12"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-12.png" loading="lazy" alt="تقييم على خمسات 13"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-khamsat-13.png" loading="lazy" alt="تقييم على خمسات 14"></figure></div>
+          </div>
         </div>
-        <button class="fl-arrow fl-prev" aria-label="Previous review">
-          &#10094;
-        </button>
-
-        <button class="fl-arrow fl-next" aria-label="Next review">
-          &#10095;
-        </button>
+        <div class="fl-foot">
+          <div class="fl-dots"></div>
+          <div class="fl-nav">
+            <button class="fl-arrow fl-prev" aria-label="التقييمات السابقة">&#10095;</button>
+            <button class="fl-arrow fl-next" aria-label="التقييمات التالية">&#10094;</button>
+          </div>
+        </div>
       </div>
-      <!-- لازم يكونوا 13 نقطة -->
-      <div class="fl-dots">
-        <i class="on"></i>
-        <i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i>
-      </div>
+      <a class="fl-all" href="https://khamsat.com/user/areej_fathy/reviews" target="_blank" rel="noopener">شاهد كل تقييماتي على خمسات &larr;</a>
     </div>
 
     <!-- Mostaql -->
     <div class="fl-panel" data-panel="mostaql">
-
-      <!-- تم حذف << الزائدة -->
       <div class="fl-carousel reveal d1">
-        <div class="fl-track">
-          
-          <div class="fl-slide">
-            <img src="assets/review-mostaql-1.png" loading="lazy" alt="Mostaql Review 1">
+        <div class="fl-viewport">
+          <div class="fl-track">
+            <div class="fl-slide"><figure><img src="assets/review-mostaql-1.png" loading="lazy" alt="تقييم على مستقل 1"></figure></div>
+            <div class="fl-slide"><figure><img src="assets/review-mostaql-2.png" loading="lazy" alt="تقييم على مستقل 2"></figure></div>
           </div>
-
-          <div class="fl-slide">
-            <img src="assets/review-mostaql-2.png" loading="lazy" alt="Mostaql Review 2">
+        </div>
+        <div class="fl-foot">
+          <div class="fl-dots"></div>
+          <div class="fl-nav">
+            <button class="fl-arrow fl-prev" aria-label="التقييمات السابقة">&#10095;</button>
+            <button class="fl-arrow fl-next" aria-label="التقييمات التالية">&#10094;</button>
           </div>
-
         </div>
       </div>
-
-      <!-- لازم نقطتين فقط لأن عندك صورتين -->
-      <div class="fl-dots">
-        <i class="on"></i>
-        <i></i>
-      </div>
-
     </div>
 
     <!-- Upwork panel (placeholder until reviews are added) -->
@@ -1414,12 +1375,13 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   });
 })();
 
-/* ===== CLIENT TESTIMONIALS: platform tabs + auto-sliding carousel ===== */
+/* ===== CLIENT TESTIMONIALS: platform tabs + multi-card carousel ===== */
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var tabs = document.getElementById('flTabs');
   if (!tabs) return;
   var panels = Array.prototype.slice.call(document.querySelectorAll('.fl-panel'));
+  var refreshers = [];
 
   tabs.addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
@@ -1427,6 +1389,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     b.classList.add('active');
     var target = b.getAttribute('data-tab');
     panels.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-panel') === target); });
+    refreshers.forEach(function(f){ f(); });
   });
 
   panels.forEach(function(panel){
@@ -1434,52 +1397,51 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     var dotsWrap = panel.querySelector('.fl-dots');
     var prevBtn = panel.querySelector('.fl-prev');
     var nextBtn = panel.querySelector('.fl-next');
-    if (!track || !dotsWrap) return; // empty/coming-soon panels have no carousel
+    var foot = panel.querySelector('.fl-foot');
+    if (!track || !dotsWrap) return;
     var slides = Array.prototype.slice.call(track.children);
-    var dots = Array.prototype.slice.call(dotsWrap.children);
-    if (slides.length < 2) return;
-    var i = 0, timer;
+    var i = 0, timer, per = 1, maxI = 0;
+    var rtl = getComputedStyle(track).direction === 'rtl';
 
+    function perView(){
+      var w = window.innerWidth;
+      return w <= 640 ? 1 : (w <= 1060 ? 2 : 3);
+    }
+    function build(){
+      per = Math.min(perView(), slides.length);
+      maxI = Math.max(0, slides.length - per);
+      dotsWrap.innerHTML = '';
+      for (var k = 0; k <= maxI; k++){
+        var d = document.createElement('i');
+        d.setAttribute('data-k', k);
+        dotsWrap.appendChild(d);
+      }
+      if (foot) foot.style.display = maxI === 0 ? 'none' : '';
+      track.style.justifyContent = maxI === 0 ? 'center' : '';
+      show(Math.min(i, maxI));
+    }
     function show(n){
       i = n;
-      track.style.transform = 'translateX(-' + (i * 100) + '%)';
-
-      dots.forEach(function(d,k){
-        d.classList.toggle('on', k === i);
-      });
+      track.style.transform = 'translateX(' + (rtl ? '' : '-') + (i * 100 / per) + '%)';
+      Array.prototype.forEach.call(dotsWrap.children, function(d,k){ d.classList.toggle('on', k === i); });
     }
-
-    function next(){
-      show((i + 1) % slides.length);
-    }
-
+    function next(){ show(i >= maxI ? 0 : i + 1); }
+    function prev(){ show(i <= 0 ? maxI : i - 1); }
     function restart(){
       if (timer) clearInterval(timer);
-      if (!reduce) timer = setInterval(next, 4200);
+      if (!reduce && maxI > 0) timer = setInterval(next, 4500);
     }
-
-    /* إظهار أول صورة وتفعيل أول نقطة */
-    show(0);
-
-    /* بدء التشغيل التلقائي */
-    restart();
-        if(prevBtn){
-        prevBtn.addEventListener('click', function(){
-          show((i - 1 + slides.length) % slides.length);
-          restart();
-        });
-      }
-
-      if(nextBtn){
-        nextBtn.addEventListener('click', function(){
-          show((i + 1) % slides.length);
-          restart();
-        });
-      }
-    dots.forEach(function(d,k){
-      d.style.cursor = 'pointer';
-      d.addEventListener('click', function(){ show(k); restart(); });
+    dotsWrap.addEventListener('click', function(e){
+      var d = e.target.closest('i'); if (!d) return;
+      show(+d.getAttribute('data-k')); restart();
     });
+    if (prevBtn) prevBtn.addEventListener('click', function(){ prev(); restart(); });
+    if (nextBtn) nextBtn.addEventListener('click', function(){ next(); restart(); });
+    panel.addEventListener('mouseenter', function(){ if (timer) clearInterval(timer); });
+    panel.addEventListener('mouseleave', restart);
+    var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ build(); restart(); }, 150); });
+    refreshers.push(function(){ build(); restart(); });
+    build(); restart();
   });
 })();
 
