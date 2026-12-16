@@ -440,12 +440,6 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 /* two-image auto-switcher (exam system) */
 .card .shot .sw-img{opacity:0;transition:opacity .9s var(--ease)}
 .card .shot .sw-img.on{opacity:1}
-/* slow zoom on project images (Ken Burns) */
-@keyframes kbZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
-@media (prefers-reduced-motion: no-preference){
-  .card .shot .sw-img.on{animation:kbZoom 4.2s ease-out both;transform-origin:50% 0}
-  .card .shot:not([data-switch]) img{animation:kbZoom 9s ease-in-out infinite alternate;transform-origin:50% 0}
-}
 
 .card .shot .sw-dots{position:absolute;bottom:10px;left:12px;z-index:3;display:flex;gap:6px}
 .card .shot .sw-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .3s var(--ease),transform .3s var(--ease)}
@@ -1225,6 +1219,7 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
       <div class="fl-carousel reveal d1">
         <div class="fl-viewport">
           <div class="fl-track">
+            <div class="fl-slide"><figure><img src="assets/review-mostaql-3.png" loading="lazy" alt="Mostaql review 3"></figure></div>
             <div class="fl-slide"><figure><img src="assets/review-mostaql-1.png" loading="lazy" alt="Mostaql review 1"></figure></div>
             <div class="fl-slide"><figure><img src="assets/review-mostaql-2.png" loading="lazy" alt="Mostaql review 2"></figure></div>
           </div>
@@ -1372,7 +1367,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     }
     function next(){ i = (i + 1) % imgs.length; show(i); }
     function prev(){ i = (i - 1 + imgs.length) % imgs.length; show(i); }
-    function restart(){ if (timer) clearInterval(timer); timer = setInterval(next, reduce ? 5000 : 3400); }
+    function restart(){ if (timer) clearInterval(timer); if (!reduce) timer = setInterval(next, 3400); }
     restart();
     dots.forEach(function(d,k){
       d.style.cursor = 'pointer';
