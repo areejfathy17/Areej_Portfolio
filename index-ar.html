@@ -1367,7 +1367,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     }
     function next(){ i = (i + 1) % imgs.length; show(i); }
     function prev(){ i = (i - 1 + imgs.length) % imgs.length; show(i); }
-    function restart(){ if (timer) clearInterval(timer); if (!reduce) timer = setInterval(next, 3400); }
+    function restart(){ /* no autoplay: images change only with the arrows or dots */ }
     restart();
     dots.forEach(function(d,k){
       d.style.cursor = 'pointer';
