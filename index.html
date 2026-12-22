@@ -1577,8 +1577,10 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       var px=p.x+mx*p.r*.3,py=p.y+my*p.r*.3;
       for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);if(d<140){ctx.strokeStyle='rgba('+p.c+','+(la*(1-d/140))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(q.x+mx*q.r*.3,q.y+my*q.r*.3);ctx.stroke();}}
       var pulse=.65+.35*Math.sin(t/700+p.p);ctx.fillStyle='rgba('+p.c+','+(da*pulse)+')';ctx.beginPath();ctx.arc(px,py,p.r*(.9+.3*pulse),0,6.283);ctx.fill();}
-    requestAnimationFrame(step);}
-  requestAnimationFrame(step);
+    if(!still)requestAnimationFrame(step);}
+  var still=false;
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]motion=1/.test(location.search);
+  if(rm){still=true;step(0);}else{requestAnimationFrame(step);}
 })();
 (function(){
   var arrow=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?'M15 6l-6 6 6 6':'M9 6l6 6-6 6')+'"/></svg>'};
