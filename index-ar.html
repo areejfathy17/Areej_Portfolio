@@ -684,6 +684,17 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
   #particles{display:none}
 }
 
+
+/* v2 hero */
+.hero h1.h1-v2{font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.12;margin-bottom:20px}
+.hero .avail{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.hero .avail span{font-size:.78rem;padding:6px 12px;border-radius:999px;border:1px solid rgba(94,234,212,.3);background:rgba(94,234,212,.08);color:#cdeee4}
+.hero .toolline{font-family:var(--f-mono,monospace);font-size:.85rem;opacity:.75;margin:0 0 22px;letter-spacing:.02em}
+.proof{position:absolute;z-index:3;padding:12px 16px;border-radius:16px;background:rgba(12,26,22,.82);backdrop-filter:blur(8px);border:1px solid rgba(94,234,212,.28);box-shadow:0 18px 44px -18px rgba(0,0,0,.7);animation:float 6s ease-in-out infinite;min-width:150px}
+.proof b{display:block;font-family:var(--f-display);font-size:1.25rem;color:#fbbf24;line-height:1.1}
+.proof small{display:block;margin-top:3px;font-size:.72rem;color:#b7cdc2}
+.proof-1{top:2%;left:-8%}.proof-2{top:44%;right:-10%;animation-delay:1.2s}.proof-3{bottom:2%;left:-4%;animation-delay:2.4s}
+@media(max-width:900px){.proof-1{left:0}.proof-2{right:0}.proof-3{left:2%}.proof{padding:9px 12px;min-width:120px}.proof b{font-size:1rem}}
 /* enterprise spotlight */
 .spot-ent .spot-photo,.spot-ent .spot-photo:hover{transform:none}.spot-ent .spot-photo img{object-fit:contain;background:#181c1f}.spot-ent .spot-photo:hover img{transform:none}
 
@@ -732,34 +743,18 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
   <div class="hero-aura"><span class="aura-1"></span><span class="aura-2"></span><span class="aura-3"></span></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="badge"><span class="dot"></span>أكثر من 24 مشروعًا حرًا مُنجزًا</span>
-      <p class="hello">مرحبًا، أنا <b>أريج فتحي</b> 👋</p>
-      <h1><span class="grad-text">محللة بيانات</span><span class="l2">ومطورة ذكاء أعمال</span></h1>
-      <div class="roller">
-        <ul>
-          <li><span class="grad-text">Power BI · Excel · SQL</span></li>
-          <li><span class="grad-text">DAX · Power Query · VBA</span></li>
-          <li><span class="grad-text">SSIS · SSRS · ETL · DWH</span></li>
-          <li><span class="grad-text">Power BI · Excel · SQL</span></li>
-        </ul>
-        <span class="cursor"></span>
-      </div>
-      <p class="hero-sub">مطورة ذكاء أعمال متخصصة في <b>تطوير لوحات المعلومات، وتتبع مؤشرات الأداء، وأتمتة التقارير</b>. أحوّل البيانات الخام وغير المنظمة إلى حلول تحليلية جاهزة لاتخاذ القرار — من نمذجة البيانات وDAX إلى أنظمة ذكاء الأعمال المتكاملة.</p>
+      <span class="badge"><span class="dot"></span>متاحة لفرص جديدة</span>
+      <p class="hello">مرحبًا، أنا <b>أريج فتحي</b> &mdash; محللة بيانات ومطورة ذكاء أعمال</p>
+      <h1 class="h1-v2">أحوّل بيانات العمل المتفرقة إلى <span class="grad-text">لوحات وأنظمة</span> يعتمد عليها فريقك</h1>
+      <div class="avail"><span>دوام كامل</span><span>دوام جزئي</span><span>عقد</span><span>عمل حر</span></div>
+      <p class="hero-sub">لوحات Power BI وأنظمة Excel وأتمتة التقارير لفرق المالية والموارد البشرية والعمليات، من جمع المتطلبات حتى التسليم.</p>
+      <p class="toolline">Power BI &middot; Excel &amp; VBA &middot; SQL &middot; Apps Script</p>
       <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">عرض المشاريع
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="assets/Areej_Fathy_CV.pdf" class="btn btn-ghost" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4M5 21h14"/></svg>
-          تحميل السيرة الذاتية
-        </a>
+        <a href="#enterprise" class="btn btn-primary">شاهد أعمالي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">تواصل معي</a>
+        <a href="assets/Areej_Fathy_CV.pdf" class="btn btn-ghost" download>CV</a>
       </div>
-      <div class="hero-meta">
-        <div class="m"><span class="n grad-text">24+</span><span class="t">مشروعًا حرًا مُنجزًا</span></div>
-        <div class="sep"></div>
-        <div class="m"><span class="n grad-text">2</span><span class="t">تعاون مع مؤسسات كبرى</span></div>
-        <div class="sep"></div>
-        <div class="m"><span class="n grad-text">A+</span><span class="t">مشروع تخرج ITI</span></div>
+      <div class="hero-meta"><div class="m"><span class="n grad-text">24+</span><span class="t">مشروعًا مُنجزًا</span></div><div class="sep"></div><div class="m"><span class="n grad-text">4 س &larr; أقل من 10 د</span><span class="t">تحميل البيانات، CRM مؤسسي</span></div><div class="sep"></div><div class="m"><span class="n grad-text">5.0</span><span class="t">تقييم العملاء (14 رأيًا)</span></div>
       </div>
     </div>
 
@@ -770,13 +765,10 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
           <img class="avatar-photo" src="assets/me.jpg.jpeg" alt="Areej Fathy">
         </div>
         </div>
-        <span class="chip chip-1"><span class="d" style="background:#f59e0b"></span>Power BI</span>
-        <span class="chip chip-2"><span class="d" style="background:#14b8a6"></span>SQL</span>
-        <span class="chip chip-3"><span class="d" style="background:#84cc16"></span>Tableau</span>
-        <span class="chip chip-4"><span class="d" style="background:#10b981"></span>Excel</span>
-        <span class="chip chip-5"><span class="d" style="background:#facc15"></span>Python</span>
-        <span class="chip chip-6"><span class="d" style="background:#fb923c"></span>DAX</span>
-      </div>
+        <div class="proof proof-1"><b>4 س &larr; أقل من 10 د</b><small>لوحة CRM مؤسسية</small></div>
+        <div class="proof proof-2"><b>7 نماذج &middot; 10 تقارير</b><small>نظام رواتب وتكلفة</small></div>
+        <div class="proof proof-3"><b>60+ DAX</b><small>مقياس في نموذج واحد</small></div>
+</div>
     </div>
   </div>
   <div class="scroll-cue"><div class="mouse"><i></i></div>مرر للأسفل</div>
