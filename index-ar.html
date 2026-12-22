@@ -683,6 +683,15 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.05ms!important;scroll-behavior:auto!important}
   #particles{display:none}
 }
+
+/* enterprise spotlight */
+.spot.spot-ent{padding-top:0}
+.spot-ent .spot-card.flip .spot-visual{order:2}
+.spot-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}
+.spot-stats div{padding:14px 12px;border-radius:14px;background:rgba(94,234,212,.07);border:1px solid rgba(94,234,212,.2);text-align:center}
+.spot-stats b{display:block;font-family:var(--f-display);font-size:1.35rem;color:#fbbf24;line-height:1.15}
+.spot-stats span{display:block;margin-top:4px;font-size:.72rem;color:#b7cdc2}
+@media(max-width:900px){.spot-ent .spot-card.flip .spot-visual{order:0}.spot-stats b{font-size:1.1rem}}
 </style>
 </head>
 <body>
@@ -811,6 +820,33 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 </section>
 
 <!-- ============ RECOGNITION ============ -->
+<section class="spot spot-ent" id="enterprise">
+  <div class="wrap">
+    <div class="spot-card reveal flip">
+      <div class="spot-grid">
+        <div class="spot-visual">
+          <span class="spot-tag"><span class="d" style="background:#fbbf24"></span>عميل مؤسسي &middot; على سيرفرات العميل</span>
+          <figure class="spot-photo">
+            <img src="assets/derayah-dashboard.jpg" alt="لوحة المبيعات الرقمية (بيانات تجريبية) داخل نظام CRM الخاص بالعميل" loading="lazy">
+          </figure>
+        </div>
+        <div class="spot-copy reveal d1">
+          <span class="eyebrow">تسليم مؤسسي</span>
+          <h2>من <span class="grad-text">4 ساعات</span> لتحميل البيانات إلى أقل من 10 دقائق</h2>
+          <p>بصفتي مطورة Power BI الوحيدة بعقد جزئي مع <b>أرينا</b>، شركة برمجيات أردنية، بنيت <b>لوحة المبيعات الرقمية</b> داخل نظام CRM الذي سلّمته أرينا لشركة <b>دراية المالية</b>: جمع المتطلبات، نموذج HTML اعتمده العميل، SQL views، نموذج البيانات وأكثر من 60 مقياس DAX. قلّصت زمن تحميل البيانات من ساعات إلى دقائق، ونقلت الحل إلى <b>Power BI Report Server</b> على سيرفرات العميل. الصور ببيانات تجريبية.</p>
+          <div class="spot-stats"><div><b>4 س ← أقل من 10 د</b><span>تحميل البيانات</span></div><div><b>60+</b><span>مقياس DAX</span></div><div><b>6</b><span>صفحات تفصيلية</span></div></div>
+          <div class="spot-chips"><span>دراية المالية</span><span>أرينا</span><span>Power BI Report Server</span><span>SQL Server</span><span>Tabular Editor 3</span></div>
+          <div class="spot-cta">
+            <a href="#contact" class="btn btn-primary">تحتاج لوحة بمستوى المؤسسات؟
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="spot" id="recognition">
   <div class="wrap">
     <div class="spot-card reveal">
@@ -837,6 +873,8 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
     </div>
   </div>
 </section>
+
+
 
 <!-- ============ SKILLS ============ -->
 <section class="section" id="skills" style="background:var(--bg-alt)">
@@ -877,6 +915,17 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
     </div>
     <div class="exp-wrap">
       <div class="timeline reveal">
+        <div class="tl-item">
+          <span class="node"></span>
+          <div class="when">سبتمبر 2026 – أكتوبر 2026 · عن بُعد</div>
+          <h3>مطورة Power BI — عمل حر (عقد بدوام جزئي)</h3>
+          <div class="org"><b>أرينا</b> · الأردن · العميل: دراية المالية، السعودية</div>
+          <ul>
+            <li>مطورة Power BI الوحيدة على لوحة CRM والمبيعات الرقمية: المتطلبات، اجتماعات أصحاب المصلحة، نموذج HTML اعتمده العميل، البناء والاختبار والنشر.</li>
+            <li>قلّصت تحميل البيانات من <b>3–4 ساعات إلى أقل من 10 دقائق</b> على ملايين الصفوف عبر تحسين Power Query، وضبطت التحديث المجدول.</li>
+            <li>كتبت SQL Server views ونموذج البيانات و<b>أكثر من 60 مقياس DAX</b>، ونقلت الحل إلى Power BI Report Server على سيرفرات العميل باستخدام Tabular Editor 3.</li>
+          </ul>
+        </div>
         <div class="tl-item">
           <span class="node"></span>
           <div class="when">مارس 2025 – يوليو 2025 · طنطا، مصر</div>
@@ -942,6 +991,18 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
       <div class="proj-group">
         <div class="proj-subhead reveal"><h3>مشاريع حرة</h3><span class="line"></span><span class="tag">عملاء حقيقيون</span></div>
         <div class="proj-grid">
+
+          <!-- Derayah CRM dashboard (enterprise client) -->
+          <article class="card reveal" data-cat="powerbi">
+            <div class="shot cv-powerbi">
+              <img src="assets/derayah-dashboard.jpg" alt="لوحة المبيعات الرقمية (بيانات تجريبية) داخل نظام CRM الخاص بالعميل" loading="lazy" onerror="this.remove()">
+              <span class="flag">عميل مؤسسي</span>
+            </div>
+            <div class="body"><div class="kind">Power BI · SQL Server · على سيرفرات العميل</div><h3>لوحة تحليلات CRM والمبيعات الرقمية</h3><p>لصالح دراية المالية عبر أرينا. لوحة واحدة للعملاء والمكالمات والعملاء المحتملين والحملات والهامش والامتثال، مع تفاصيل تفصيلية لكل مؤشر. قلّصت تحميل البيانات من 3–4 ساعات إلى أقل من 10 دقائق، ونُشرت على Power BI Report Server. الصور ببيانات تجريبية.</p><div class="tech"><span>Power BI</span><span>DAX</span><span>SQL Server</span><span>Power Query</span><span>Tabular Editor</span></div>
+              <div class="card-actions"><span class="pbtn pbtn-gh" style="cursor:default;opacity:.85">مشروع عميل سري</span></div>
+            </div>
+          </article>
+
 
           <!-- Clothing Inventory web app (Apps Script, 4-image slider) -->
           <article class="card reveal" data-cat="appsscript">
