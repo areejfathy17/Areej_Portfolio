@@ -740,6 +740,19 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
 .card .shot img{filter:saturate(1.15) contrast(1.06)}
 .card{border-color:rgba(94,234,212,.18)}
 .card:hover{box-shadow:0 30px 70px -28px rgba(20,184,166,.55),0 0 0 1px rgba(94,234,212,.5)}
+
+/* v2.1: card contrast (both themes), clearer arrows, sample-data badge */
+html[data-theme="light"]{--bg:#e8f0ec;--bg-alt:#dfe9e4;--border:rgba(12,60,44,.22);--border-hi:rgba(12,120,90,.5)}
+html[data-theme="light"] .card,html[data-theme="light"] .svc,html[data-theme="light"] .stat{background:#fff;border:1.5px solid rgba(12,60,44,.22);box-shadow:0 14px 34px -18px rgba(12,60,44,.45)}
+html[data-theme="light"] .card:hover{box-shadow:0 22px 46px -18px rgba(12,60,44,.55);border-color:rgba(12,120,90,.6)}
+html[data-theme="light"] .section[style*="bg-alt"]{background:color-mix(in srgb,var(--bg-alt) 80%,transparent)!important}
+html[data-theme="dark"] .card,html[data-theme="dark"] .svc{border-color:rgba(94,234,212,.2)}
+.proj-nav{width:58px;height:58px;top:30%;background:linear-gradient(135deg,#14b8a6,#f59e0b);color:#04100c;border:2px solid rgba(255,255,255,.55);box-shadow:0 12px 34px -8px rgba(0,0,0,.6)}
+.proj-nav svg{width:26px;height:26px;stroke-width:3}
+.proj-nav.prev{left:-22px}.proj-nav.next{right:-22px}
+.proj-nav[disabled]{opacity:.35}
+.sample-badge{position:absolute;top:12px;left:12px;z-index:3;font-family:var(--f-mono);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(245,158,11,.95);color:#2a1800}
+html[dir="rtl"] .sample-badge{left:auto;right:12px}
 </style>
 </head>
 <body>
@@ -917,7 +930,7 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
           <article class="card reveal" data-cat="powerbi">
             <div class="shot cv-powerbi">
               <img src="assets/derayah-crm-full.jpg" alt="Digital Sales dashboard (test data) inside the client's CRM" loading="lazy" onerror="this.remove()">
-              <span class="flag">Enterprise client</span>
+              <span class="sample-badge">Sample data</span><span class="flag">Enterprise client</span>
             </div>
             <div class="body"><div class="kind">Power BI · SQL Server · On-premise</div><h3>CRM &amp; Digital Sales Analytics Dashboard</h3><p>For Derayah Financial via Arena. One dashboard for clients, calls, leads, campaigns, margin and compliance, with drill-through to the clients and agents behind each KPI. Data load cut from 3–4 hours to under 10 minutes; deployed on Power BI Report Server. Screens show test data.</p><div class="tech"><span>Power BI</span><span>DAX</span><span>SQL Server</span><span>Power Query</span><span>Tabular Editor</span></div>
               <div class="card-actions"><span class="pbtn pbtn-gh" style="cursor:default;opacity:.85">Code not published: it belongs to the client</span></div>
@@ -953,7 +966,7 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
               <img class="sw-img" src="assets/hr-violations-form.jpg" alt="Monthly violations form" loading="lazy" onerror="this.remove()">
               <img class="sw-img" src="assets/hr-leaves-form.jpg" alt="Leaves form with edit confirmation" loading="lazy" onerror="this.remove()">
               <img class="sw-img" src="assets/hr-audit-log.jpg" alt="Audit log of every change" loading="lazy" onerror="this.remove()">
-              <span class="flag">Client project · Excel VBA</span>
+              <span class="sample-badge">Sample data</span><span class="flag">Client project · Excel VBA</span>
               <button class="sw-arrow sw-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
               <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
               <span class="sw-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -977,7 +990,7 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
               <img class="sw-img" src="assets/payroll-v2-excel-form-worker.png" alt="Excel worker form with validation" loading="lazy" onerror="this.remove()">
               <img class="sw-img" src="assets/payroll-v2-excel-form-attendance.png" alt="Excel daily attendance form" loading="lazy" onerror="this.remove()">
               <img class="sw-img" src="assets/payroll-v2-excel-form-loan.png" alt="Excel daily loan form" loading="lazy" onerror="this.remove()">
-              <span class="flag">7 forms · 10 reports · 2 dashboards</span>
+              <span class="sample-badge">Sample data</span><span class="flag">7 forms · 10 reports · 2 dashboards</span>
               <button class="sw-arrow sw-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
               <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
               <span class="sw-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
