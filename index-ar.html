@@ -827,7 +827,7 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
   <div class="wrap">
     <span class="eyebrow">ماذا أقدّم</span>
     <h2 class="sec-title">ماذا أقدر أن <span class="grad-text">أبني لك</span></h2>
-    <div class="svc-grid"><div class="svc reveal d1"><h3>لوحات Power BI</h3><p>أرقام متفرقة في ملفات كثيرة تتحول إلى لوحة واحدة تتحدّث تلقائيًا.</p><span class="tools">Power BI · DAX · SQL</span><a href="#enterprise">شاهد: لوحة مبيعات CRM →</a></div><div class="svc reveal d2"><h3>أنظمة Excel وGoogle Sheets</h3><p>عمل يومي على جداول يدوية يصبح نظامًا بنماذج وتحقق من المدخلات وتقارير جاهزة.</p><span class="tools">Excel · VBA · Apps Script</span><a href="#projects">شاهد: أنظمة الرواتب والموارد البشرية →</a></div><div class="svc reveal d3"><h3>أتمتة التقارير</h3><p>لا حاجة لإعادة إدخال البيانات: تقارير وسير عمل تعمل تلقائيًا.</p><span class="tools">Apps Script · n8n · Power Query</span><a href="#projects">شاهد: مشاريع المخزون والأتمتة →</a></div></div>
+    <div class="svc-grid"><div class="svc reveal d1"><h3>لوحات Power BI</h3><p>أرقام متفرقة في ملفات كثيرة تتحول إلى لوحة واحدة تتحدّث تلقائيًا.</p><span class="tools">Power BI · DAX · SQL</span><a href="#projects" data-svc="powerbi">شاهد مشاريع Power BI →</a></div><div class="svc reveal d2"><h3>أنظمة Excel وGoogle Sheets</h3><p>عمل يومي على جداول يدوية يصبح نظامًا بنماذج وتحقق من المدخلات وتقارير جاهزة.</p><span class="tools">Excel · VBA · Apps Script</span><a href="#projects" data-svc="excel">شاهد مشاريع Excel وSheets →</a></div><div class="svc reveal d3"><h3>أتمتة التقارير</h3><p>لا حاجة لإعادة إدخال البيانات: تقارير وسير عمل تعمل تلقائيًا.</p><span class="tools">Apps Script · n8n · Power Query</span><a href="#projects" data-svc="appsscript">شاهد مشاريع الأتمتة →</a></div></div>
   </div>
 </section>
 
@@ -1362,6 +1362,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   });
 })();
 
+document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){var b=document.querySelector('#filters button[data-f="'+a.getAttribute('data-svc')+'"]');if(b)b.click();});});
 /* ===== PROJECT IMAGE SWITCHER (multi-image sliders, autoplay + arrows + dots) ===== */
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

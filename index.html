@@ -827,7 +827,7 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
   <div class="wrap">
     <span class="eyebrow">What I can do</span>
     <h2 class="sec-title">What I can <span class="grad-text">build for you</span></h2>
-    <div class="svc-grid"><div class="svc reveal d1"><h3>Power BI dashboards</h3><p>Numbers scattered across many files become one dashboard that refreshes itself.</p><span class="tools">Power BI · DAX · SQL</span><a href="#enterprise">See: CRM sales dashboard →</a></div><div class="svc reveal d2"><h3>Excel &amp; Google Sheets systems</h3><p>Manual daily spreadsheets become a system with forms, validation and ready reports.</p><span class="tools">Excel · VBA · Apps Script</span><a href="#projects">See: payroll and HR systems →</a></div><div class="svc reveal d3"><h3>Reporting automation</h3><p>Stop re-entering the same data: reports and workflows that run on their own.</p><span class="tools">Apps Script · n8n · Power Query</span><a href="#projects">See: inventory and automation projects →</a></div></div>
+    <div class="svc-grid"><div class="svc reveal d1"><h3>Power BI dashboards</h3><p>Numbers scattered across many files become one dashboard that refreshes itself.</p><span class="tools">Power BI · DAX · SQL</span><a href="#projects" data-svc="powerbi">See Power BI projects →</a></div><div class="svc reveal d2"><h3>Excel &amp; Google Sheets systems</h3><p>Manual daily spreadsheets become a system with forms, validation and ready reports.</p><span class="tools">Excel · VBA · Apps Script</span><a href="#projects" data-svc="excel">See Excel and Sheets projects →</a></div><div class="svc reveal d3"><h3>Reporting automation</h3><p>Stop re-entering the same data: reports and workflows that run on their own.</p><span class="tools">Apps Script · n8n · Power Query</span><a href="#projects" data-svc="appsscript">See automation projects →</a></div></div>
   </div>
 </section>
 
@@ -1362,6 +1362,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   });
 })();
 
+document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){var b=document.querySelector('#filters button[data-f="'+a.getAttribute('data-svc')+'"]');if(b)b.click();});});
 /* ===== PROJECT IMAGE SWITCHER (multi-image sliders, autoplay + arrows + dots) ===== */
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
