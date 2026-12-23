@@ -806,7 +806,7 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
         <button data-f="sql">SQL وذكاء الأعمال</button>
         <button data-f="tableau">Tableau</button>
         <button data-f="python">Python</button>
-        <button data-f="appsscript">Apps Script</button>
+        <button data-f="appsscript">أتمتة (Apps Script وn8n)</button>
       </div>
     </div>
 
@@ -964,8 +964,12 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
 
       <!-- ===== ACADEMIC PROJECTS ===== -->
       <div class="proj-group">
-        <div class="proj-subhead reveal"><h3>مشاريع أكاديمية</h3><span class="line"></span><span class="tag">تدريب ITI</span></div>
+        <div class="proj-subhead reveal"><h3>مشاريع أكاديمية وشخصية</h3><span class="line"></span><span class="tag">ITI وتطبيق شخصي</span></div>
         <div class="proj-grid">
+          <article class="card reveal" data-cat="appsscript n8n">
+            <div class="body"><div class="kind">n8n · أتمتة · دراسة حالة شخصية</div><h3>تذكيرات الأدوية للصيدلية (n8n)</h3><p>مشروع شخصي (ليس لعميل). سير عمل بـ n8n يعمل كل ساعة: يتحقق من فتح الصيدلية، ويجلب التذكيرات المستحقة، ويرسل بريدًا إلكترونيًا لكل تذكير. لا يعلّم التذكير كـ"مُرسَل" إلا بعد قبول البريد، وعند الفشل يعيد المحاولة في الساعة التالية.</p><div class="tech"><span>n8n</span><span>أتمتة</span><span>معالجة الأخطاء</span></div></div>
+          </article>
+
 
           <!-- ITI Examination & BI System (two-image switcher: ERD + Exam-by-Time) -->
           <article class="card reveal" data-cat="sql">
@@ -1117,7 +1121,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     b.classList.add('active');
     var f = b.getAttribute('data-f');
     cards.forEach(function(c){
-      var show = f === 'all' || c.getAttribute('data-cat') === f;
+      var show = f === 'all' || (' '+c.getAttribute('data-cat')+' ').indexOf(' '+f+' ')>-1;
       c.classList.toggle('hide', !show);
     });
   });

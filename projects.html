@@ -806,7 +806,7 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
         <button data-f="sql">SQL &amp; BI</button>
         <button data-f="tableau">Tableau</button>
         <button data-f="python">Python</button>
-        <button data-f="appsscript">Apps Script</button>
+        <button data-f="appsscript">Automation</button>
       </div>
     </div>
 
@@ -964,8 +964,12 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
 
       <!-- ===== ACADEMIC PROJECTS ===== -->
       <div class="proj-group">
-        <div class="proj-subhead reveal"><h3>Academic Projects</h3><span class="line"></span><span class="tag">ITI Training</span></div>
+        <div class="proj-subhead reveal"><h3>Academic &amp; Personal Projects</h3><span class="line"></span><span class="tag">ITI &amp; practice</span></div>
         <div class="proj-grid">
+          <article class="card reveal" data-cat="appsscript n8n">
+            <div class="body"><div class="kind">n8n · Automation · Personal case study</div><h3>Pharmacy Medicine Reminders (n8n)</h3><p>A personal project, not client work. An n8n workflow that runs every hour: it checks whether the pharmacy is open, fetches the due reminders and emails each one. A reminder is marked as sent only after the email is accepted, and if sending fails it retries the next hour.</p><div class="tech"><span>n8n</span><span>Automation</span><span>Error handling</span></div></div>
+          </article>
+
 
           <!-- ITI Examination & BI System (two-image switcher: ERD + Exam-by-Time) -->
           <article class="card reveal" data-cat="sql">
@@ -1117,7 +1121,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     b.classList.add('active');
     var f = b.getAttribute('data-f');
     cards.forEach(function(c){
-      var show = f === 'all' || c.getAttribute('data-cat') === f;
+      var show = f === 'all' || (' '+c.getAttribute('data-cat')+' ').indexOf(' '+f+' ')>-1;
       c.classList.toggle('hide', !show);
     });
   });
