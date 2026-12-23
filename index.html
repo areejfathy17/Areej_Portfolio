@@ -286,6 +286,9 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 .chip-4{top:9%;right:-3%;animation-delay:.5s}
 .chip-5{top:50%;left:-16%;animation-delay:1.2s}
 .chip-6{bottom:11%;right:-9%;animation-delay:2s}
+.chip-7{top:-2%;left:34%;animation-delay:.3s}.chip-8{bottom:-4%;left:38%;animation-delay:1.1s}.chip-9{top:26%;left:-12%;animation-delay:1.7s}.chip-10{bottom:28%;right:-16%;animation-delay:2.2s}
+@media(max-width:900px){.chip-9,.chip-10{display:none}}
+
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
 .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--faint);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase}
@@ -684,6 +687,17 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
   #particles{display:none}
 }
 
+
+/* v2 hero */
+.hero h1.h1-v2{font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.12;margin-bottom:20px}
+.hero .avail{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.hero .avail span{font-size:.78rem;padding:6px 12px;border-radius:999px;border:1px solid rgba(94,234,212,.3);background:rgba(94,234,212,.08);color:#cdeee4}
+.hero .toolline{font-family:var(--f-mono,monospace);font-size:.85rem;opacity:.75;margin:0 0 22px;letter-spacing:.02em}
+.proof{position:absolute;z-index:3;padding:12px 16px;border-radius:16px;background:rgba(12,26,22,.82);backdrop-filter:blur(8px);border:1px solid rgba(94,234,212,.28);box-shadow:0 18px 44px -18px rgba(0,0,0,.7);animation:float 6s ease-in-out infinite;min-width:150px}
+.proof b{display:block;font-family:var(--f-display);font-size:1.25rem;color:#fbbf24;line-height:1.1}
+.proof small{display:block;margin-top:3px;font-size:.72rem;color:#b7cdc2}
+.proof-1{top:2%;left:-8%}.proof-2{top:44%;right:-10%;animation-delay:1.2s}.proof-3{bottom:2%;left:-4%;animation-delay:2.4s}
+@media(max-width:900px){.proof-1{left:0}.proof-2{right:0}.proof-3{left:2%}.proof{padding:9px 12px;min-width:120px}.proof b{font-size:1rem}}
 /* enterprise spotlight */
 .spot-ent .spot-photo,.spot-ent .spot-photo:hover{transform:none}.spot-ent .spot-photo img{object-fit:contain;background:#181c1f}.spot-ent .spot-photo:hover img{transform:none}
 
@@ -694,6 +708,25 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 .spot-stats b{display:block;font-family:var(--f-display);font-size:1.35rem;color:#fbbf24;line-height:1.15}
 .spot-stats span{display:block;margin-top:4px;font-size:.72rem;color:#b7cdc2}
 @media(max-width:900px){.spot-ent .spot-card.flip .spot-visual{order:0}.spot-stats b{font-size:1.1rem}}
+.hero .open-to{margin:0 0 20px;font-size:.95rem;color:#cdeee4}.hero .open-to b{color:#fbbf24}
+
+/* v2: projects carousel + global motion background */
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
+.section[style*="bg-alt"]{background:color-mix(in srgb,var(--bg-alt) 55%,transparent)!important}
+.proj-wrap{position:relative}
+.proj-grid{display:flex!important;grid-template-columns:none;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:14px 4px 26px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:rgba(94,234,212,.45) transparent;-webkit-overflow-scrolling:touch}
+.proj-grid::-webkit-scrollbar{height:6px}.proj-grid::-webkit-scrollbar-thumb{background:rgba(94,234,212,.4);border-radius:6px}
+.proj-grid>.card{flex:0 0 min(470px,86vw);scroll-snap-align:start}
+.proj-nav{position:absolute;top:34%;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(94,234,212,.4);background:rgba(8,24,19,.85);color:#e8fff7;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px);box-shadow:0 10px 30px -10px rgba(0,0,0,.7);transition:.25s}
+.proj-nav:hover{background:linear-gradient(135deg,#14b8a6,#f59e0b);color:#04100c;transform:scale(1.08)}
+.proj-nav.prev{left:-14px}.proj-nav.next{right:-14px}
+.proj-nav[disabled]{opacity:.25;pointer-events:none}
+.proj-nav svg{width:20px;height:20px}
+@media(max-width:700px){.proj-nav{display:none}}
+.card .shot img{filter:saturate(1.15) contrast(1.06)}
+.card{border-color:rgba(94,234,212,.18)}
+.card:hover{box-shadow:0 30px 70px -28px rgba(20,184,166,.55),0 0 0 1px rgba(94,234,212,.5)}
 </style>
 </head>
 <body>
@@ -705,11 +738,12 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
     <a href="#home" class="brand"><span class="mark">AF</span><span>Areej&nbsp;<b>Fathy</b></span></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
+      <li><a href="#enterprise">Work</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#freelance">Freelance</a></li>
+      <li><a href="#freelance">Reviews</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
@@ -732,34 +766,18 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
   <div class="hero-aura"><span class="aura-1"></span><span class="aura-2"></span><span class="aura-3"></span></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="badge"><span class="dot"></span>24+ Freelance Projects Delivered</span>
-      <p class="hello">Hi, I'm <b>Areej Fathy</b> 👋</p>
-      <h1><span class="grad-text">Data Analyst</span><span class="l2">&amp; BI Developer</span></h1>
-      <div class="roller">
-        <ul>
-          <li><span class="grad-text">Power BI · Excel · SQL</span></li>
-          <li><span class="grad-text">DAX · Power Query · VBA</span></li>
-          <li><span class="grad-text">SSIS · SSRS · ETL · DWH</span></li>
-          <li><span class="grad-text">Power BI · Excel · SQL</span></li>
-        </ul>
-        <span class="cursor"></span>
-      </div>
-      <p class="hero-sub">Business Intelligence Developer specializing in <b>dashboard development, KPI tracking, and reporting automation</b>. I turn raw, messy data into decision-ready analytics solutions — from data modeling and DAX to end-to-end BI systems.</p>
+      <span class="badge"><span class="dot"></span>Available for new work</span>
+      <p class="hello">Hi, I'm <b>Areej Fathy</b> &mdash; Data Analyst &amp; BI Developer</p>
+      <h1 class="h1-v2">I turn scattered business data into <span class="grad-text">dashboards and systems</span> teams can rely on</h1>
+      <p class="open-to"><b>Open to:</b> Full-time &middot; Part-time &middot; Contract &middot; Freelance</p>
+      <p class="hero-sub">Power BI dashboards, Excel systems and reporting automation, built for finance, HR and operations teams &mdash; from requirements to delivery.</p>
+      <p class="toolline">Power BI &middot; Excel &amp; VBA &middot; SQL &middot; Apps Script</p>
       <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">View Projects
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="assets/Areej_Fathy_CV.pdf" class="btn btn-ghost" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4M5 21h14"/></svg>
-          Download CV
-        </a>
+        <a href="#enterprise" class="btn btn-primary">See my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        <a href="assets/Areej_Fathy_CV.pdf" class="btn btn-ghost" download>CV</a>
       </div>
-      <div class="hero-meta">
-        <div class="m"><span class="n grad-text">24+</span><span class="t">freelance projects delivered</span></div>
-        <div class="sep"></div>
-        <div class="m"><span class="n grad-text">2</span><span class="t">enterprise-related projects</span></div>
-        <div class="sep"></div>
-        <div class="m"><span class="n grad-text">A+</span><span class="t">ITI grad project</span></div>
+      <div class="hero-meta"><div class="m"><span class="n grad-text">24+</span><span class="t">projects delivered</span></div><div class="sep"></div><div class="m"><span class="n grad-text">1,500+</span><span class="t">employees&rsquo; payroll managed</span></div><div class="sep"></div><div class="m"><span class="n grad-text">3&ndash;4 h &rarr; &lt;10 min</span><span class="t">data load, enterprise CRM</span></div>
       </div>
     </div>
 
@@ -770,58 +788,23 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
           <img class="avatar-photo" src="assets/me.jpg.jpeg" alt="Areej Fathy">
         </div>
         </div>
-        <span class="chip chip-1"><span class="d" style="background:#f59e0b"></span>Power BI</span>
+<span class="chip chip-1"><span class="d" style="background:#f59e0b"></span>Power BI</span>
         <span class="chip chip-2"><span class="d" style="background:#14b8a6"></span>SQL</span>
         <span class="chip chip-3"><span class="d" style="background:#84cc16"></span>Tableau</span>
         <span class="chip chip-4"><span class="d" style="background:#10b981"></span>Excel</span>
         <span class="chip chip-5"><span class="d" style="background:#facc15"></span>Python</span>
         <span class="chip chip-6"><span class="d" style="background:#fb923c"></span>DAX</span>
-      </div>
+        <span class="chip chip-7"><span class="d" style="background:#38bdf8"></span>Apps Script</span>
+        <span class="chip chip-8"><span class="d" style="background:#a78bfa"></span>VBA</span>
+        <span class="chip chip-9"><span class="d" style="background:#22d3ee"></span>Power Query</span>
+        <span class="chip chip-10"><span class="d" style="background:#f472b6"></span>n8n</span>
+</div>
     </div>
   </div>
   <div class="scroll-cue"><div class="mouse"><i></i></div>Scroll</div>
 </header>
 
 <!-- ============ FREELANCE ANALYTICS EXPERIENCE ============ -->
-<section class="fl-intro" id="freelance-intro">
-  <div class="wrap fl-intro-inner">
-    <div class="fl-intro-copy reveal">
-      <h2>Freelance Analytics Experience</h2>
-      <p>Delivered <b>24+ analytics, reporting, dashboard development, and automation solutions</b> through Khamsat, Mostaql, and Upwork for real clients across multiple business domains.</p>
-    </div>
-    <div class="fl-intro-plats reveal d1">
-      <span><span style="color:#00b4b4">●</span> Khamsat</span>
-      <span><span style="color:#03a84e">●</span> Mostaql</span>
-      <span><span style="color:#14a800">●</span> Upwork</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section class="section" id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-body reveal">
-        <span class="eyebrow">About Me</span>
-        <h2 class="sec-title">A data analyst with a <span class="grad-text">business-first</span> mindset</h2>
-        <p>I'm a <b>Business Intelligence Developer and Data Analyst</b> based in Cairo, Egypt. I turn messy, raw data into interactive dashboards and decision-ready insights using <b>Power BI, Tableau, SQL Server,</b> and <b>advanced Excel</b> — from data modeling and ETL all the way through to the final report.</p>
-        <p>I completed an intensive <span class="hl">Business Intelligence track at ITI</span> covering data modeling, ETL, and SQL Server reporting (SSIS/SSRS), and I've delivered client-facing dashboards and automation systems across retail, project-tracking, and operations — including engagements <b>affiliated with Aramco and Ma'aden</b>.</p>
-        <p>On top of the technical stack, I bring <span class="hl">real operational context</span>: I've managed end-to-end data for <b>1,500+ employees</b> in a live operations environment — so I know how messy source data really looks, and how the numbers get used in actual decisions.</p>
-        <div class="about-tags">
-          <span>Dashboard Design</span><span>KPI Reporting</span><span>Data Modeling</span><span>ETL Pipelines</span><span>Report Automation</span><span>Stakeholder Comms</span>
-        </div>
-      </div>
-      <div class="stat-cards">
-        <div class="stat reveal d1"><div class="num grad-text">1,500+</div><div class="lbl">Employees' payroll &amp; attendance data managed end-to-end</div></div>
-        <div class="stat reveal d2"><div class="num grad-text">2</div><div class="lbl">Projects delivered for clients in the Aramco &amp; Ma'aden supply chain</div></div>
-        <div class="stat reveal d3"><div class="num grad-text">4+ mo</div><div class="lbl">Intensive full-time ITI Business Intelligence track</div></div>
-        <div class="stat reveal d4"><div class="num grad-text">A+</div><div class="lbl">Graduation project grade — Examination Management System</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ RECOGNITION ============ -->
 <section class="spot spot-ent" id="enterprise">
   <div class="wrap">
     <div class="spot-card reveal flip">
@@ -878,97 +861,6 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 
 
 
-<!-- ============ SKILLS ============ -->
-<section class="section" id="skills" style="background:var(--bg-alt)">
-  <div class="wrap">
-    <div class="reveal" style="margin-bottom:44px;max-width:640px">
-      <span class="eyebrow">Toolkit</span>
-      <h2 class="sec-title">Skills &amp; technologies</h2>
-      <p class="sec-lead">The full stack I use to take data from source to decision — collection, modeling, analysis, and visualization.</p>
-    </div>
-    <div class="skill-grid">
-      <div class="skill-card reveal">
-        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="9" width="3" height="8" rx="1"/></svg></span><h3>BI &amp; Visualization</h3></div>
-        <div class="pills"><span>Power BI</span><span>Power Query</span><span>DAX</span><span>Data Modeling</span><span>Tableau</span><span>Advanced Excel</span><span>Pivot Tables</span><span>VBA / Macros</span><span>KPI Dashboards</span><span>Report Automation</span></div>
-      </div>
-      <div class="skill-card reveal d1">
-        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>Databases &amp; Engineering</h3></div>
-        <div class="pills"><span>SQL / T-SQL</span><span>SSIS</span><span>SSRS</span><span>SSAS</span><span>ETL</span><span>Data Warehousing</span><span>Star Schema</span><span>Data Cleaning</span><span>MongoDB</span></div>
-      </div>
-      <div class="skill-card reveal d2">
-        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span><h3>Programming &amp; Analysis</h3></div>
-        <div class="pills"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Matplotlib</span><span>Seaborn</span><span>Market Basket Analysis</span><span>XML</span></div>
-      </div>
-      <div class="skill-card reveal d3">
-        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1A4 4 0 0 1 16 11"/></svg></span><h3>Professional</h3></div>
-        <div class="pills"><span>Stakeholder Communication</span><span>Requirements Gathering</span><span>Analytical Thinking</span><span>Critical Thinking</span><span>Time &amp; Task Management</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ EXPERIENCE ============ -->
-<section class="section" id="experience">
-  <div class="wrap">
-    <div class="reveal" style="margin-bottom:44px;max-width:640px">
-      <span class="eyebrow">Journey</span>
-      <h2 class="sec-title">Experience &amp; education</h2>
-      <p class="sec-lead">Formal ITI Business Intelligence training, delivery for clients in large-enterprise projects — plus operations experience that keeps my analysis grounded.</p>
-    </div>
-    <div class="exp-wrap">
-      <div class="timeline reveal">
-        <div class="tl-item">
-          <span class="node"></span>
-          <div class="when">Aug 2026 – Oct 2026 · Remote</div>
-          <h3>Power BI Developer — Freelance (Part-time Contract)</h3>
-          <div class="org"><b>Arena</b> · Jordan · Client: Derayah Financial, Saudi Arabia</div>
-          <ul>
-            <li>Sole Power BI developer on a CRM &amp; digital sales dashboard: requirements, stakeholder meetings, a client-approved HTML prototype, build, testing and deployment.</li>
-            <li>Cut data load from <b>3–4 hours to under 10 minutes</b> on multi-million-row data with Power Query optimization, and set up scheduled refresh.</li>
-            <li>Wrote SQL Server views, the data model and <b>60+ DAX measures</b>; migrated the solution to the client's on-premise Power BI Report Server with Tabular Editor 3.</li>
-          </ul>
-        </div>
-        <div class="tl-item">
-          <span class="node"></span>
-          <div class="when">Mar 2025 – Jul 2025 · Tanta, Egypt</div>
-          <h3>Business Intelligence Developer — Intern</h3>
-          <div class="org"><b>ITI</b> · Information Technology Institute (Intensive Code Camp)</div>
-          <ul>
-            <li>Completed a <b>4+ month full-time BI track</b> building end-to-end solutions across Power BI, Tableau, SQL Server, Python, and advanced Excel.</li>
-            <li>Delivered a graduation project (<b>grade A+</b>): an Online Examination Management System with SSIS ETL pipelines, SSRS reports, ERD data modeling, and a Power BI dashboard layer.</li>
-            <li>Built a Tableau sales-performance dashboard and ran market-basket analysis in Python to surface co-purchase patterns.</li>
-          </ul>
-        </div>
-        <div class="tl-item">
-          <span class="node"></span>
-          <div class="when">Aug 2024 – Jan 2025 · Egypt</div>
-          <h3>Payroll Officer</h3>
-          <div class="org"><b>Needle Craft</b></div>
-          <ul>
-            <li>Managed end-to-end payroll for <b>1,500+ employees</b> across multiple nationalities, ensuring accurate, on-time processing.</li>
-            <li>Analyzed attendance, overtime, and leave data to validate inputs and cut calculation discrepancies.</li>
-            <li>Automated conversion of raw time-tracking data into actionable payroll insights, reducing manual reporting effort.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="edu-card reveal d1">
-        <div class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg></div>
-        <h3>B.Sc. Computer &amp; Information Sciences</h3>
-        <div class="uni">Faculty of Computers and Information,<br>Menoufia University · 2019 – 2023</div>
-        <div class="edu-metrics">
-          <div class="em"><div class="v">3.38</div><div class="l">GPA / 4.0</div></div>
-          <div class="em"><div class="v">A+</div><div class="l">Grad Project</div></div>
-        </div>
-        <div class="langs">
-          <div class="lang"><span class="name">Arabic</span><span class="bar"><i style="width:100%"></i></span><span class="lvl">Native</span></div>
-          <div class="lang"><span class="name">English</span><span class="bar"><i style="width:78%"></i></span><span class="lvl">Professional</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROJECTS ============ -->
 <section class="section" id="projects" style="background:var(--bg-alt)">
   <div class="wrap">
     <div class="proj-head">
@@ -1217,7 +1109,6 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
   </div>
 </section>
 
-<!-- ============ CLIENT TESTIMONIALS ============ -->
 <section class="section" id="freelance">
   <div class="wrap">
     <div class="fl-head reveal">
@@ -1304,7 +1195,121 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:44px;max-width:640px">
+      <span class="eyebrow">Journey</span>
+      <h2 class="sec-title">Experience &amp; education</h2>
+      <p class="sec-lead">Formal ITI Business Intelligence training, delivery for clients in large-enterprise projects — plus operations experience that keeps my analysis grounded.</p>
+    </div>
+    <div class="exp-wrap">
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <span class="node"></span>
+          <div class="when">Aug 2026 – Oct 2026 · Remote</div>
+          <h3>Power BI Developer — Freelance (Part-time Contract)</h3>
+          <div class="org"><b>Arena</b> · Jordan · Client: Derayah Financial, Saudi Arabia</div>
+          <ul>
+            <li>Sole Power BI developer on a CRM &amp; digital sales dashboard: requirements, stakeholder meetings, a client-approved HTML prototype, build, testing and deployment.</li>
+            <li>Cut data load from <b>3–4 hours to under 10 minutes</b> on multi-million-row data with Power Query optimization, and set up scheduled refresh.</li>
+            <li>Wrote SQL Server views, the data model and <b>60+ DAX measures</b>; migrated the solution to the client's on-premise Power BI Report Server with Tabular Editor 3.</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <span class="node"></span>
+          <div class="when">Mar 2025 – Jul 2025 · Tanta, Egypt</div>
+          <h3>Business Intelligence Developer — Intern</h3>
+          <div class="org"><b>ITI</b> · Information Technology Institute (Intensive Code Camp)</div>
+          <ul>
+            <li>Completed a <b>4+ month full-time BI track</b> building end-to-end solutions across Power BI, Tableau, SQL Server, Python, and advanced Excel.</li>
+            <li>Delivered a graduation project (<b>grade A+</b>): an Online Examination Management System with SSIS ETL pipelines, SSRS reports, ERD data modeling, and a Power BI dashboard layer.</li>
+            <li>Built a Tableau sales-performance dashboard and ran market-basket analysis in Python to surface co-purchase patterns.</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <span class="node"></span>
+          <div class="when">Aug 2024 – Jan 2025 · Egypt</div>
+          <h3>Payroll Officer</h3>
+          <div class="org"><b>Needle Craft</b></div>
+          <ul>
+            <li>Managed end-to-end payroll for <b>1,500+ employees</b> across multiple nationalities, ensuring accurate, on-time processing.</li>
+            <li>Analyzed attendance, overtime, and leave data to validate inputs and cut calculation discrepancies.</li>
+            <li>Automated conversion of raw time-tracking data into actionable payroll insights, reducing manual reporting effort.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="edu-card reveal d1">
+        <div class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg></div>
+        <h3>B.Sc. Computer &amp; Information Sciences</h3>
+        <div class="uni">Faculty of Computers and Information,<br>Menoufia University · 2019 – 2023</div>
+        <div class="edu-metrics">
+          <div class="em"><div class="v">3.38</div><div class="l">GPA / 4.0</div></div>
+          <div class="em"><div class="v">A+</div><div class="l">Grad Project</div></div>
+        </div>
+        <div class="langs">
+          <div class="lang"><span class="name">Arabic</span><span class="bar"><i style="width:100%"></i></span><span class="lvl">Native</span></div>
+          <div class="lang"><span class="name">English</span><span class="bar"><i style="width:78%"></i></span><span class="lvl">Professional</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills" style="background:var(--bg-alt)">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:44px;max-width:640px">
+      <span class="eyebrow">Toolkit</span>
+      <h2 class="sec-title">Skills &amp; technologies</h2>
+      <p class="sec-lead">The full stack I use to take data from source to decision — collection, modeling, analysis, and visualization.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card reveal">
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="9" width="3" height="8" rx="1"/></svg></span><h3>BI &amp; Visualization</h3></div>
+        <div class="pills"><span>Power BI</span><span>Power Query</span><span>DAX</span><span>Data Modeling</span><span>Tableau</span><span>Advanced Excel</span><span>Pivot Tables</span><span>VBA / Macros</span><span>KPI Dashboards</span><span>Power BI Report Server</span><span>Tabular Editor</span><span>Report Automation</span></div>
+      </div>
+      <div class="skill-card reveal d1">
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>Databases &amp; Engineering</h3></div>
+        <div class="pills"><span>SQL / T-SQL</span><span>SQL Server Views</span><span>SSIS</span><span>SSRS</span><span>SSAS</span><span>ETL</span><span>Data Warehousing</span><span>Star Schema</span><span>Data Cleaning</span><span>MongoDB</span></div>
+      </div>
+            <div class="skill-card reveal d2">
+        <div class="top"><span class="ico"></span><h3>Automation &amp; Systems</h3></div>
+        <div class="pills"><span>Google Apps Script</span><span>Excel VBA &amp; UserForms</span><span>Web Apps</span><span>Google Sheets Systems</span><span>n8n Workflows</span><span>API Integrations</span><span>Scheduled Refresh</span></div>
+      </div>
+<div class="skill-card reveal d2">
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span><h3>Programming &amp; Analysis</h3></div>
+        <div class="pills"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Matplotlib</span><span>Seaborn</span><span>Market Basket Analysis</span><span>XML</span></div>
+      </div>
+      <div class="skill-card reveal d3">
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1A4 4 0 0 1 16 11"/></svg></span><h3>Professional</h3></div>
+        <div class="pills"><span>Stakeholder Communication</span><span>Requirements Gathering</span><span>Analytical Thinking</span><span>Critical Thinking</span><span>Time &amp; Task Management</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-body reveal">
+        <span class="eyebrow">About Me</span>
+        <h2 class="sec-title">A data analyst with a <span class="grad-text">business-first</span> mindset</h2>
+        <p>I'm a <b>Business Intelligence Developer and Data Analyst</b> based in Cairo, Egypt. I turn messy, raw data into interactive dashboards and decision-ready insights using <b>Power BI, Tableau, SQL Server,</b> and <b>advanced Excel</b> — from data modeling and ETL all the way through to the final report.</p>
+        <p>I completed an intensive <span class="hl">Business Intelligence track at ITI</span> covering data modeling, ETL, and SQL Server reporting (SSIS/SSRS), and I've delivered client-facing dashboards and automation systems across retail, project-tracking, and operations — including engagements <b>affiliated with Aramco and Ma'aden</b>.</p>
+        <p>On top of the technical stack, I bring <span class="hl">real operational context</span>: I've managed end-to-end data for <b>1,500+ employees</b> in a live operations environment — so I know how messy source data really looks, and how the numbers get used in actual decisions.</p>
+        <div class="about-tags">
+          <span>Dashboard Design</span><span>KPI Reporting</span><span>Data Modeling</span><span>ETL Pipelines</span><span>Report Automation</span><span>Stakeholder Comms</span>
+        </div>
+      </div>
+      <div class="stat-cards">
+        <div class="stat reveal d1"><div class="num grad-text">1,500+</div><div class="lbl">Employees' payroll &amp; attendance data managed end-to-end</div></div>
+        <div class="stat reveal d2"><div class="num grad-text">2</div><div class="lbl">Projects delivered for clients in the Aramco &amp; Ma'aden supply chain</div></div>
+        <div class="stat reveal d3"><div class="num grad-text">4+ mo</div><div class="lbl">Intensive full-time ITI Business Intelligence track</div></div>
+        <div class="stat reveal d4"><div class="num grad-text">A+</div><div class="lbl">Graduation project grade — Examination Management System</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="contact">
   <div class="wrap">
     <div class="contact-card reveal">
@@ -1558,6 +1563,37 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   }
   size(); step();
   var t; window.addEventListener('resize', function(){ clearTimeout(t); t=setTimeout(function(){ cancelAnimationFrame(raf); size(); step(); },200); });
+})();
+
+/* v2: global motion background + projects carousel */
+(function(){
+  var c=document.createElement('canvas');c.id='bgfx';document.body.insertBefore(c,document.body.firstChild);
+  var ctx=c.getContext('2d'),w,h,dpr,pts=[],COL=['20,184,166','52,211,153','245,158,11','167,139,250','56,189,248'],mx=0,my=0;
+  function size(){dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.min(90,Math.floor(w*h/16000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:Math.random()*2.2+.8,c:COL[i%COL.length],p:Math.random()*6});}
+  addEventListener('resize',size);addEventListener('mousemove',function(e){mx=(e.clientX/w-.5)*20;my=(e.clientY/h-.5)*20});size();
+  function step(t){ctx.clearRect(0,0,w,h);var light=document.documentElement.getAttribute('data-theme')==='light',la=light?.12:.18,da=light?.5:.85;
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=w+20;if(p.x>w+20)p.x=-20;if(p.y<-20)p.y=h+20;if(p.y>h+20)p.y=-20;
+      var px=p.x+mx*p.r*.3,py=p.y+my*p.r*.3;
+      for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);if(d<140){ctx.strokeStyle='rgba('+p.c+','+(la*(1-d/140))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(q.x+mx*q.r*.3,q.y+my*q.r*.3);ctx.stroke();}}
+      var pulse=.65+.35*Math.sin(t/700+p.p);ctx.fillStyle='rgba('+p.c+','+(da*pulse)+')';ctx.beginPath();ctx.arc(px,py,p.r*(.9+.3*pulse),0,6.283);ctx.fill();}
+    if(!still)requestAnimationFrame(step);}
+  var still=false;
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]motion=1/.test(location.search);
+  if(rm){still=true;step(0);}else{requestAnimationFrame(step);}
+})();
+(function(){
+  var arrow=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?'M15 6l-6 6 6 6':'M9 6l6 6-6 6')+'"/></svg>'};
+  document.querySelectorAll('.proj-grid').forEach(function(g){
+    var wrap=document.createElement('div');wrap.className='proj-wrap';g.parentNode.insertBefore(wrap,g);wrap.appendChild(g);
+    var pv=document.createElement('button'),nx=document.createElement('button');
+    pv.className='proj-nav prev';nx.className='proj-nav next';pv.setAttribute('aria-label','Previous');nx.setAttribute('aria-label','Next');pv.innerHTML=arrow(-1);nx.innerHTML=arrow(1);
+    wrap.appendChild(pv);wrap.appendChild(nx);
+    function upd(){var rtl=getComputedStyle(g).direction==='rtl';var max=g.scrollWidth-g.clientWidth-2,x=Math.abs(g.scrollLeft);pv.disabled=x<=2;nx.disabled=x>=max;}
+    function go(s){var rtl=getComputedStyle(g).direction==='rtl';var step=(g.firstElementChild?g.firstElementChild.offsetWidth+22:400)*s;g.scrollBy({left:rtl?-step:step,behavior:'smooth'});}
+    pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);
+    document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){g.scrollTo({left:0});upd()},60)})});
+  });
 })();
 </script>
 </body>
