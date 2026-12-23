@@ -753,6 +753,11 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .svc{border-color:rgba(94,
 .proj-nav[disabled]{opacity:.35}
 .sample-badge{position:absolute;top:12px;left:12px;z-index:3;font-family:var(--f-mono);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(245,158,11,.95);color:#2a1800}
 html[dir="rtl"] .sample-badge{left:auto;right:12px}
+.home-grid{display:grid!important;grid-template-columns:repeat(2,1fr)!important;overflow:visible!important;scroll-snap-type:none!important;padding:0!important;margin:0!important}
+.home-grid>.card{flex:none!important}
+.proj-more{text-align:center;margin-top:34px}
+.home-grid~.proj-nav,.proj-wrap .proj-nav{display:none!important}
+@media(max-width:800px){.home-grid{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -840,7 +845,7 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
   <div class="wrap">
     <span class="eyebrow">What I can do</span>
     <h2 class="sec-title">What I can <span class="grad-text">build for you</span></h2>
-    <div class="svc-grid"><div class="svc reveal d1"><h3>Power BI dashboards</h3><p>Numbers scattered across many files become one dashboard that refreshes itself.</p><span class="tools">Power BI · DAX · SQL</span><a href="#projects" data-svc="powerbi">See Power BI projects →</a></div><div class="svc reveal d2"><h3>Excel &amp; Google Sheets systems</h3><p>Manual daily spreadsheets become a system with forms, validation and ready reports.</p><span class="tools">Excel · VBA · Apps Script</span><a href="#projects" data-svc="excel">See Excel and Sheets projects →</a></div><div class="svc reveal d3"><h3>Reporting automation</h3><p>Stop re-entering the same data: reports and workflows that run on their own.</p><span class="tools">Apps Script · n8n · Power Query</span><a href="#projects" data-svc="appsscript">See automation projects →</a></div></div>
+    <div class="svc-grid"><div class="svc reveal d1"><h3>Power BI dashboards</h3><p>Numbers scattered across many files become one dashboard that refreshes itself.</p><span class="tools">Power BI · DAX · SQL</span><a href="projects.html?f=powerbi">See Power BI projects →</a></div><div class="svc reveal d2"><h3>Excel &amp; Google Sheets systems</h3><p>Manual daily spreadsheets become a system with forms, validation and ready reports.</p><span class="tools">Excel · VBA · Apps Script</span><a href="projects.html?f=excel">See Excel and Sheets projects →</a></div><div class="svc reveal d3"><h3>Reporting automation</h3><p>Stop re-entering the same data: reports and workflows that run on their own.</p><span class="tools">Apps Script · n8n · Power Query</span><a href="projects.html?f=appsscript">See automation projects →</a></div></div>
   </div>
 </section>
 
@@ -909,7 +914,7 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
         <h2 class="sec-title">Selected projects</h2>
         <p class="sec-lead">Dashboards, reporting systems, and analyses I've built for clients, coursework, and real operations.</p>
       </div>
-      <div class="filters reveal d1" id="filters">
+      <div class="filters" id="filters" style="display:none">
         <button class="active" data-f="all">All</button>
         <button data-f="powerbi">Power BI</button>
         <button data-f="excel">Excel</button>
@@ -920,26 +925,7 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
       </div>
     </div>
 
-    <div id="grid">
-      <!-- ===== FREELANCE PROJECTS ===== -->
-      <div class="proj-group">
-        <div class="proj-subhead reveal"><h3>Freelance Projects</h3><span class="line"></span><span class="tag">Real clients</span></div>
-        <div class="proj-grid">
-
-          <!-- Derayah CRM dashboard (enterprise client) -->
-          <article class="card reveal" data-cat="powerbi">
-            <div class="shot cv-powerbi">
-              <img src="assets/derayah-crm-full.jpg" alt="Digital Sales dashboard (test data) inside the client's CRM" loading="lazy" onerror="this.remove()">
-              <span class="sample-badge">Sample data</span><span class="flag">Enterprise client</span>
-            </div>
-            <div class="body"><div class="kind">Power BI · SQL Server · On-premise</div><h3>CRM &amp; Digital Sales Analytics Dashboard</h3><p>For Derayah Financial via Arena. One dashboard for clients, calls, leads, campaigns, margin and compliance, with drill-through to the clients and agents behind each KPI. Data load cut from 3–4 hours to under 10 minutes; deployed on Power BI Report Server. Screens show test data.</p><div class="tech"><span>Power BI</span><span>DAX</span><span>SQL Server</span><span>Power Query</span><span>Tabular Editor</span></div>
-              <div class="card-actions"><span class="pbtn pbtn-gh" style="cursor:default;opacity:.85">Code not published: it belongs to the client</span></div>
-            </div>
-          </article>
-
-
-          <!-- Clothing Inventory web app (Apps Script, 4-image slider) -->
-          <article class="card reveal" data-cat="appsscript">
+    <div id="grid"><div class="proj-group"><div class="proj-grid home-grid"><article class="card reveal" data-cat="appsscript">
             <div class="shot cv-appsscript" data-switch>
               <img class="sw-img on" src="assets/clothing-stock.jpg" alt="Stock and balances screen" loading="lazy" onerror="this.remove()">
               <img class="sw-img" src="assets/clothing-issue.jpg" alt="Issue form with live balance check" loading="lazy" onerror="this.remove()">
@@ -955,10 +941,7 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Clothing-Inventory-System" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
             </div>
-          </article>
-
-          <!-- HR Management System, Excel VBA (4-image slider) -->
-          <article class="card reveal" data-cat="excel">
+          </article><article class="card reveal" data-cat="excel">
             <div class="shot cv-excel" data-switch>
               <img class="sw-img on" src="assets/hr-dashboard.jpg" alt="Live HR dashboard with year filter" loading="lazy" onerror="this.remove()">
               <img class="sw-img" src="assets/hr-main-menu.jpg" alt="Main menu" loading="lazy" onerror="this.remove()">
@@ -976,10 +959,7 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Excel-VBA-HR-Management-System." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
             </div>
-          </article>
-
-          <!-- Construction Workforce & Project Cost Analytics (4-image slider) -->
-          <article class="card reveal" data-cat="excel">
+          </article><article class="card reveal" data-cat="excel">
             <div class="shot cv-excel" data-switch>
               <img class="sw-img on" src="assets/payroll-v2-home.png" alt="Home screen of the payroll and project cost system" loading="lazy" onerror="this.remove()">
               <img class="sw-img" src="assets/payroll-v2-management.png" alt="Management dashboard" loading="lazy" onerror="this.remove()">
@@ -1000,47 +980,7 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/workforce-payroll-cost-system-v2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
             </div>
-          </article>
-
-          <!-- Ma'aden (4-image slider) -->
-          <!--<article class="card reveal d1" data-cat="powerbi">
-            <div class="shot cv-powerbi" data-switch>
-              <img class="sw-img on" src="assets/maaden-capex-overview.jpg" alt="Capex Portfolio Dashboard overview" loading="lazy" onerror="this.remove()">
-              <img class="sw-img" src="assets/maaden-monthly-cashflow.jpg" alt="Monthly cashflow view" loading="lazy" onerror="this.remove()">
-              <img class="sw-img" src="assets/maaden-execution-summary.jpg" alt="Execution Summary dashboard" loading="lazy" onerror="this.remove()">
-              <img class="sw-img" src="assets/maaden-data-model.png" alt="Power BI data model" loading="lazy" onerror="this.remove()">
-              <span class="flag">Ma'aden-related project</span>
-              <button class="sw-arrow sw-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-              <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-              <span class="sw-dots"><i class="on"></i><i></i><i></i><i></i></span>
-            </div>
-            <div class="body"><div class="kind">Power BI · Executive</div><h3>Project &amp; Performance Tracking Dashboard</h3><p>Project portfolio analytics solution monitoring execution progress, schedule performance, EHSS compliance, and Capex initiatives across departments — complete data model, Power Query transformations, and DAX KPI measures for executive-level reporting.</p><div class="tech"><span>Power BI</span><span>DAX</span><span>Power Query (M)</span><span>Star Schema</span></div>
-              <div class="card-actions">
-                <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Ma-aden-Project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-              </div>
-            </div>
-          </article>-->
-
-          <!-- Aramco (3-image slider) -->
-          <article class="card reveal" data-cat="excel">
-            <div class="shot cv-excel" data-switch>
-              <img class="sw-img on" src="assets/aramco-dept-summary.png" alt="Departmental performance summary dashboard" loading="lazy" onerror="this.remove()">
-              <img class="sw-img" src="assets/aramco-data-model.png" alt="Power Pivot data model" loading="lazy" onerror="this.remove()">
-              <img class="sw-img" src="assets/aramco-data-entry.png" alt="Controlled data-entry interface" loading="lazy" onerror="this.remove()">
-              <span class="flag">Aramco-related project</span>
-              <button class="sw-arrow sw-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-              <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-              <span class="sw-dots"><i class="on"></i><i></i><i></i></span>
-            </div>
-            <div class="body"><div class="kind">Excel · KPI System</div><h3>Performance-Evaluation System</h3><p>Centralized performance evaluation system across 4 departments — standardized data capture, automated target-achievement tracking, and task-completion scoring. Power Query, Power Pivot, and executive dashboards for real-time visibility into completion rates and pending tasks.</p><div class="tech"><span>Excel</span><span>Power Query</span><span>Data Model</span><span>Pivot Tables</span></div>
-              <div class="card-actions">
-                <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Performance-Evaluation-System-Aramco" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Customer orders -->
-          <article class="card reveal d1" data-cat="excel">
+          </article><article class="card reveal d1" data-cat="excel">
             <div class="shot cv-excel">
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 3h3l2.4 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span>
               <img src="assets/proj-customer.png" alt="Customer orders and sales performance dashboard" loading="lazy" onerror="this.remove()">
@@ -1050,102 +990,8 @@ html[dir="rtl"] .sample-badge{left:auto;right:12px}
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Customer-Orders-Sales-Performance-Dashboard-Excel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
             </div>
-          </article>
-
-          <!-- Quail farm -->
-          <article class="card reveal" data-cat="excel">
-            <div class="shot cv-excel">
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 3h3l2.4 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span>
-              <img src="assets/proj-quail.png" alt="Customer orders and sales performance dashboard" loading="lazy" onerror="this.remove()">
-            </div>
-            <div class="body"><div class="kind">Excel · VBA · Team Project</div><h3>Quail-Farm Management System</h3><p>Contributed to an automated system tracking production stages and farm operations, implementing VBA-based automation and reporting features for monitoring and operational alerts.</p><div class="tech"><span>Excel</span><span>VBA</span><span>Advanced Formulas</span></div>
-              <div class="card-actions">
-                <a class="pbtn pbtn-yt" href="https://www.youtube.com/watch?v=OzTsAJg9t_E" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.5 15.5v-7l6.5 3.5-6.5 3.5Z"/></svg><span>Watch Demo</span></a>
-              </div>
-            </div>
-          </article>
-
-          
-
-          
-
-        </div>
-      </div>
-
-      <!-- ===== ACADEMIC PROJECTS ===== -->
-      <div class="proj-group">
-        <div class="proj-subhead reveal"><h3>Academic Projects</h3><span class="line"></span><span class="tag">ITI Training</span></div>
-        <div class="proj-grid">
-
-          <!-- ITI Examination & BI System (two-image switcher: ERD + Exam-by-Time) -->
-          <article class="card reveal" data-cat="sql">
-            <div class="shot cv-sql" data-switch>
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
-              <img class="sw-img on" src="assets/proj-exam-time1.png" alt="Examination system ERD data model" loading="lazy" onerror="this.remove()">
-              <img class="sw-img" src="assets/proj-exam-time2.png" alt="Analysis of exam by time Power BI dashboard" loading="lazy" onerror="this.remove()">
-              <span class="flag">Grad · A+</span>
-              <span class="sw-dots"><i class="on"></i><i></i></span>
-            </div>
-            <div class="body"><div class="kind">SQL Server · End-to-End</div><h3>ITI Examination &amp; Business Intelligence System</h3><p>Full BI solution covering database design, data warehouse, ETL, reporting, and dashboards — 29 SQL Server tables, 28+ stored procedures, a star-schema DWH, SSIS pipelines, SSRS reports, and 25+ Power BI dashboards. Graduation project, graded A+.</p><div class="tech"><span>SQL Server</span><span>SSIS</span><span>SSRS</span><span>Power BI</span><span>ERD</span></div>
-              <div class="card-actions">
-                <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/ITI-Examination-System" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Airline Operations & Flight Performance (two-image switcher: Operations + Flight Overview) -->
-          <article class="card reveal d1" data-cat="powerbi">
-            <div class="shot cv-powerbi" data-switch>
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 0 0-3-3L13 8 4.8 6.2a1 1 0 0 0-.9 1.7l6 3.3-2.9 2.9-2.1-.4a1 1 0 0 0-.9 1.6l1.9 1.9 1.9 1.9a1 1 0 0 0 1.6-.9l-.4-2.1 2.9-2.9 3.3 6a1 1 0 0 0 1.7-.9Z"/></svg></span>
-              <img class="sw-img on" src="assets/Operations.png" alt="Airline operations Power BI dashboard" loading="lazy" onerror="this.remove()">
-              <img class="sw-img" src="assets/Flight%20_Overview.png" alt="Flight performance overview Power BI dashboard" loading="lazy" onerror="this.remove()">
-              <span class="flag">Power BI</span>
-              <span class="sw-dots"><i class="on"></i><i></i></span>
-            </div>
-            <div class="body"><div class="kind">Power BI · Aviation</div><h3>Airline Operations &amp; Flight Performance Dashboard</h3><p>Scalable analytical solution using Power BI, Power Query, and dimensional modeling to analyze 1M+ flight records — delay drivers, airline performance, airport activity, and operational trends.</p><div class="tech"><span>Power BI</span><span>DAX</span><span>Power Query (M)</span><span>Star Schema</span></div>
-              <div class="card-actions">
-                <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Airline-Operations-Flight-Performance-Dashboard-Power-BI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Retail Tableau -->
-          <article class="card reveal" data-cat="tableau">
-            <div class="shot cv-tableau">
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 4-5"/></svg></span>
-              <img src="assets/proj-tableau.png" alt="Tableau retail sales performance dashboard" loading="lazy" onerror="this.remove()">
-            </div>
-            <div class="body"><div class="kind">Tableau · Retail</div><h3>Superstore Sales Performance Dashboard</h3><p>Interactive Tableau dashboards analyzing sales, profit, customer behavior, and regional performance using KPI-driven visualizations and trend analysis.</p><div class="tech"><span>Tableau</span><span>Data Viz</span><span>KPI Design</span></div>
-              <div class="card-actions">
-                <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Sales-Performance-Analysis-_Tableau-" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-                <a class="pbtn pbtn-demo" href="https://public.tableau.com/app/profile/areej.fathy/viz/Finalproject_17464786574770/FinalDashboard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Live Demo</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Mobile Store Sales Analysis -->
-          <article class="card reveal d1" data-cat="excel">
-            <div class="shot cv-excel">
-              <img src="assets/proj-mobile-sales.png" alt="Mobile store sales dashboard" loading="lazy" onerror="this.remove()">
-            </div>
-            <div class="body"><div class="kind">Excel · Power Query</div><h3>Mobile Store Sales Analysis</h3><p>Training project: Excel sales-analysis exercise on a sample mobile-store dataset using Power Query, Pivot Tables and formulas — KPIs for Sales, Profit, COGS and Profit Margin %.</p><div class="tech"><span>Excel</span><span>Power Query</span><span>Power Pivot</span></div>
-            <div class="card-actions">
-                <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Mobile-Store-Sales-Analysis-Excel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-              </div>
-          </article>
-
-          <!-- Market basket -->
-          <article class="card reveal" data-cat="python">
-            <div class="body"><div class="kind">Python · Data Mining</div><h3>Market Basket Analysis</h3><p>Applied the Apriori algorithm and association-rule mining (mlxtend) to Egyptian grocery transactions to reveal co-purchase patterns and product-bundling opportunities.</p><div class="tech"><span>Python</span><span>Apriori</span><span>mlxtend</span><span>Association Rules</span></div>
-              <div class="card-actions">
-                <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Market-Basket-Analysis-project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </div>
+          </article></div></div></div>
+    <div class="proj-more reveal"><a class="btn btn-primary" href="projects.html">View all projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
