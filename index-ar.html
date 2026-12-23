@@ -309,6 +309,13 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 .ab-sub{display:block;margin-top:4px;font-size:.86rem;line-height:1.5;color:var(--muted);opacity:.85}
 .ab-row b{color:var(--text)}.ab-row .when{font-family:var(--f-mono);font-size:.78rem;color:var(--brand-2);font-weight:600;padding-top:3px}
 @media(max-width:700px){.ab-cards{grid-template-columns:1fr!important}.ab-row{grid-template-columns:1fr;gap:2px}}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.svc{display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.03);transition:transform .25s,border-color .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);border-color:var(--brand-1);box-shadow:0 10px 40px -18px var(--brand-1)}
+.svc h3{font-size:1.15rem}.svc p{color:var(--muted);font-size:.94rem;line-height:1.55;flex:1}
+.svc .tools{font-family:var(--f-mono);font-size:.74rem;color:var(--brand-2)}
+.svc a{font-size:.88rem;font-weight:600;color:var(--text)}
+@media(max-width:800px){.svc-grid{grid-template-columns:1fr}}
 .stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .stat{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:22px 20px;
@@ -813,6 +820,14 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
       <div class="stat-cards ab-cards"><div class="stat reveal d1"><div class="num grad-text">+24</div><div class="lbl">مشروعًا سُلّم لعملاء</div></div><div class="stat reveal d2"><div class="num grad-text">+1,500</div><div class="lbl">موظف أُديرت بيانات رواتبهم بالكامل</div></div><div class="stat reveal d3"><div class="num grad-text">يوليو 2025</div><div class="lbl">أعمل كمستقلة منذ</div></div></div>
       <div class="ab-exp"><div class="ab-row"><span class="when">أغسطس – أكتوبر 2026</span><span><b>مطورة Power BI</b> · عقد بدوام جزئي · Arena، لصالح دراية المالية<small class="ab-sub">المطورة الوحيدة لـ Power BI على لوحة مبيعات داخل CRM لشركة وساطة سعودية.</small></span></div><div class="ab-row"><span class="when">يوليو 2025 – الآن</span><span><b>محللة بيانات ومطورة ذكاء أعمال (مستقلة)</b> · خمسات · مستقل · Upwork<small class="ab-sub">تقارير وتحليل ولوحات معلومات وأتمتة لأكثر من 24 مشروع لعملاء. البيانات التي أعمل عليها: الرواتب والحضور وسجلات الموارد البشرية ومبيعات وعملاء CRM والمخزون وتدقيق الجودة.</small></span></div><div class="ab-row"><span class="when">مارس – يوليو 2025</span><span><b>متدربة مطورة ذكاء أعمال</b> · ITI · مشروع التخرج A+<small class="ab-sub">مسار مكثف أكثر من 4 أشهر. مشروع التخرج (A+): نظام إدارة امتحانات بـ SSIS وSSRS وPower BI.</small></span></div><div class="ab-row"><span class="when">أغسطس 2024 – يناير 2025</span><span><b>مسؤولة رواتب</b> · Needle Craft<small class="ab-sub">رواتب أكثر من 1,500 موظف، مع تحليل الحضور والعمل الإضافي والإجازات لتقليل أخطاء الحساب.</small></span></div><div class="ab-row"><span class="when">2019 – 2023</span><span><b>بكالوريوس حاسبات ومعلومات</b> · جامعة المنوفية<small class="ab-sub">المعدل التراكمي 3.38 من 4.0 · مشروع التخرج A+.</small></span></div></div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <span class="eyebrow">ماذا أقدّم</span>
+    <h2 class="sec-title">ماذا أقدر أن <span class="grad-text">أبني لك</span></h2>
+    <div class="svc-grid"><div class="svc reveal d1"><h3>لوحات Power BI</h3><p>أرقام متفرقة في ملفات كثيرة تتحول إلى لوحة واحدة تتحدّث تلقائيًا.</p><span class="tools">Power BI · DAX · SQL</span><a href="#enterprise">شاهد: لوحة مبيعات CRM →</a></div><div class="svc reveal d2"><h3>أنظمة Excel وGoogle Sheets</h3><p>عمل يومي على جداول يدوية يصبح نظامًا بنماذج وتحقق من المدخلات وتقارير جاهزة.</p><span class="tools">Excel · VBA · Apps Script</span><a href="#projects">شاهد: أنظمة الرواتب والموارد البشرية →</a></div><div class="svc reveal d3"><h3>أتمتة التقارير</h3><p>لا حاجة لإعادة إدخال البيانات: تقارير وسير عمل تعمل تلقائيًا.</p><span class="tools">Apps Script · n8n · Power Query</span><a href="#projects">شاهد: مشاريع المخزون والأتمتة →</a></div></div>
   </div>
 </section>
 
