@@ -303,6 +303,11 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
 .about-body p{color:var(--muted);font-size:1.06rem;margin-bottom:18px}
 .about-body p b{color:var(--text);font-weight:600}
 .about-body .hl{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600}
+.ab-cards{grid-template-columns:repeat(3,1fr)!important;margin:26px 0}
+.ab-exp{display:flex;flex-direction:column;border-top:1px solid var(--line,rgba(255,255,255,.12))}
+.ab-row{display:grid;grid-template-columns:210px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.12));font-size:.96rem;color:var(--muted)}
+.ab-row b{color:var(--text)}.ab-row .when{font-family:var(--f-mono);font-size:.78rem;color:var(--brand-2);font-weight:600;padding-top:3px}
+@media(max-width:700px){.ab-cards{grid-template-columns:1fr!important}.ab-row{grid-template-columns:1fr;gap:2px}}
 .stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .stat{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:22px 20px;
@@ -742,7 +747,6 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
       <li><a href="#enterprise">أعمالي</a></li>
       <li><a href="#projects">المشاريع</a></li>
       <li><a href="#freelance">آراء العملاء</a></li>
-      <li><a href="#experience">الخبرة</a></li>
       <li><a href="#skills">المهارات</a></li>
       <li><a href="#contact">تواصل معي</a></li>
     </ul>
@@ -800,11 +804,13 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
 
 <section class="section" id="about">
   <div class="wrap">
-    <div class="about-body reveal" style="max-width:820px;margin:0 auto">
-        <span class="eyebrow">نبذة عني</span>
-        <h2 class="sec-title">عمل على البيانات <span class="grad-text">يخدم الأعمال</span> أولًا</h2>
-        <p>أنا <b>مطورة ذكاء أعمال ومحللة بيانات</b> مقيمة في القاهرة. أكملت مسارًا مكثفًا في <span class="hl">ذكاء الأعمال بمعهد ITI</span> (نمذجة البيانات وETL وتقارير SQL Server عبر SSIS/SSRS)، وقدّمت لوحات معلومات وأنظمة أتمتة لعملاء في العمليات وإدارة المشاريع والرعاية الصحية والاستثمار، منها مشاريع <b>مرتبطة بأرامكو ومعادن</b>.</p>
-        <p>ولديّ أيضًا <span class="hl">خبرة تشغيلية حقيقية</span>: أدرت بيانات كاملة لأكثر من <b>1,500 موظف</b> في بيئة تشغيل فعلية، لذا أعرف كيف تبدو بيانات المصدر في الواقع وكيف تُستخدم الأرقام في القرارات.</p>
+    <div class="about-body reveal" style="max-width:860px;margin:0 auto">
+      <span class="eyebrow">نبذة عني</span>
+      <h2 class="sec-title">بيانات الأعمال، <span class="grad-text">تُبنى لتُستخدم</span></h2>
+      <p>أنا <b>مطورة ذكاء أعمال ومحللة بيانات</b> مقيمة في القاهرة. أعمل مع شركات وعملاء مستقلين في مجالات <b>الاستثمار والمقاولات والرعاية الصحية والتعليم</b>، أبدأ من فهم كيف يسير العمل فعليًا ثم أبني ما يحتاجه: لوحة Power BI أو نظام Excel أو تطبيق ويب أو تقرير آلي. أبقى مع كل مشروع من أول اجتماع حتى التسليم.</p>
+      <p>قبل ذكاء الأعمال عملت في الرواتب، لذلك أعرف كم تكون البيانات الحقيقية فوضوية، وكم يكلّف الرقم الخاطئ. <b>متاحة للعمل بدوام كامل أو جزئي أو مستقلة.</b></p>
+      <div class="stat-cards ab-cards"><div class="stat reveal d1"><div class="num grad-text">+24</div><div class="lbl">مشروعًا سُلّم لعملاء</div></div><div class="stat reveal d2"><div class="num grad-text">+1,500</div><div class="lbl">موظف أُديرت بيانات رواتبهم بالكامل</div></div><div class="stat reveal d3"><div class="num grad-text">يوليو 2025</div><div class="lbl">أعمل كمستقلة منذ</div></div></div>
+      <div class="ab-exp"><div class="ab-row"><span class="when">أغسطس – أكتوبر 2026</span><span><b>مطورة Power BI</b> · Arena، لصالح دراية المالية</span></div><div class="ab-row"><span class="when">يوليو 2025 – الآن</span><span><b>مطورة ذكاء أعمال وأتمتة (مستقلة)</b> · خمسات · مستقل · Upwork</span></div><div class="ab-row"><span class="when">مارس – يوليو 2025</span><span><b>متدربة مطورة ذكاء أعمال</b> · ITI · مشروع التخرج A+</span></div><div class="ab-row"><span class="when">أغسطس 2024 – يناير 2025</span><span><b>مسؤولة رواتب</b> · Needle Craft</span></div><div class="ab-row"><span class="when">2019 – 2023</span><span><b>بكالوريوس حاسبات ومعلومات</b> · جامعة المنوفية</span></div></div>
     </div>
   </div>
 </section>
@@ -1200,65 +1206,6 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
   </div>
 </section>
 
-<section class="section" id="experience">
-  <div class="wrap">
-    <div class="reveal" style="margin-bottom:44px;max-width:640px">
-      <span class="eyebrow">المسيرة المهنية</span>
-      <h2 class="sec-title">الخبرة والتعليم</h2>
-      <p class="sec-lead">تدريب رسمي في ذكاء الأعمال بمعهد ITI، وتنفيذ مشاريع مرتبطة بمؤسسات كبرى — بالإضافة إلى خبرة تشغيلية تُبقي تحليلي واقعيًا.</p>
-    </div>
-    <div class="exp-wrap">
-      <div class="timeline reveal">
-        <div class="tl-item">
-          <span class="node"></span>
-          <div class="when">أغسطس 2026 – أكتوبر 2026 · عن بُعد</div>
-          <h3>مطورة Power BI — عمل حر (عقد بدوام جزئي)</h3>
-          <div class="org"><b>أرينا</b> · الأردن · العميل: دراية المالية، السعودية</div>
-          <ul>
-            <li>مطورة Power BI الوحيدة على لوحة CRM والمبيعات الرقمية: المتطلبات، اجتماعات أصحاب المصلحة، نموذج HTML اعتمده العميل، البناء والاختبار والنشر.</li>
-            <li>قلّصت تحميل البيانات من <b>3–4 ساعات إلى أقل من 10 دقائق</b> على ملايين الصفوف عبر تحسين Power Query، وضبطت التحديث المجدول.</li>
-            <li>كتبت SQL Server views ونموذج البيانات و<b>أكثر من 60 مقياس DAX</b>، ونقلت الحل إلى Power BI Report Server على سيرفرات العميل باستخدام Tabular Editor 3.</li>
-          </ul>
-        </div>
-        <div class="tl-item">
-          <span class="node"></span>
-          <div class="when">مارس 2025 – يوليو 2025 · طنطا، مصر</div>
-          <h3>مطورة ذكاء أعمال — متدربة</h3>
-          <div class="org"><b>ITI</b> · معهد تكنولوجيا المعلومات (معسكر كود مكثف)</div>
-          <ul>
-            <li>أكملت مسارًا مكثفًا بدوام كامل لمدة <b>أكثر من 4 أشهر</b> في ذكاء الأعمال، وبنيت حلولًا متكاملة باستخدام Power BI وTableau وSQL Server وPython وإكسل المتقدم.</li>
-            <li>قدّمت مشروع تخرج (<b>بتقدير A+</b>): نظام إدارة امتحانات إلكترونية يتضمن خطوط أنابيب ETL عبر SSIS، وتقارير SSRS، ونمذجة بيانات ERD، وطبقة لوحات معلومات Power BI.</li>
-            <li>بنيت لوحة معلومات Tableau لأداء المبيعات، وأجريت تحليل سلة السوق باستخدام Python لاكتشاف أنماط الشراء المشترك.</li>
-          </ul>
-        </div>
-        <div class="tl-item">
-          <span class="node"></span>
-          <div class="when">أغسطس 2024 – يناير 2025 · مصر</div>
-          <h3>مسؤولة رواتب</h3>
-          <div class="org"><b>Needle Craft</b></div>
-          <ul>
-            <li>أدرت رواتب أكثر من <b>1,500 موظف</b> من جنسيات متعددة، مع ضمان معالجة دقيقة وفي الوقت المناسب.</li>
-            <li>حللت بيانات الحضور والوقت الإضافي والإجازات للتحقق من صحة المدخلات وتقليل الفروقات في الحسابات.</li>
-            <li>أتمتة تحويل بيانات تتبع الوقت الخام إلى رؤى رواتب قابلة للتنفيذ، مما قلّل من جهد إعداد التقارير اليدوي.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="edu-card reveal d1">
-        <div class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg></div>
-        <h3>بكالوريوس علوم الحاسب والمعلومات</h3>
-        <div class="uni">كلية الحاسبات والمعلومات،<br>جامعة المنوفية · 2019 – 2023</div>
-        <div class="edu-metrics">
-          <div class="em"><div class="v">3.38</div><div class="l">المعدل التراكمي / 4.0</div></div>
-          <div class="em"><div class="v">A+</div><div class="l">مشروع التخرج</div></div>
-        </div>
-        <div class="langs">
-          <div class="lang"><span class="name">العربية</span><span class="bar"><i style="width:100%"></i></span><span class="lvl">اللغة الأم</span></div>
-          <div class="lang"><span class="name">الإنجليزية</span><span class="bar"><i style="width:78%"></i></span><span class="lvl">احترافي</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="section" id="skills" style="background:var(--bg-alt)">
   <div class="wrap">
@@ -1318,7 +1265,7 @@ body>header,body>section,body>footer,body>nav,.nav{position:relative;z-index:1}
   <div class="wrap footer-inner">
     <a href="#home" class="brand"><span class="mark">AF</span><span>أريج&nbsp;<b>فتحي</b></span></a>
     <nav class="fnav">
-      <a href="#about">نبذة عني</a><a href="#skills">المهارات</a><a href="#experience">الخبرة</a><a href="#projects">المشاريع</a><a href="#contact">تواصل معي</a>
+      <a href="#about">نبذة عني</a><a href="#skills">المهارات</a><a href="#projects">المشاريع</a><a href="#contact">تواصل معي</a>
     </nav>
     <div class="copy">© <span id="yr"></span> أريج فتحي · <span class="grad-text">ذكاء الأعمال والبيانات</span></div>
   </div>
