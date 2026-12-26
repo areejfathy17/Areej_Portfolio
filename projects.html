@@ -775,6 +775,10 @@ html[dir="rtl"] .card .hl.ach li{padding-left:0;padding-right:22px}html[dir="rtl
 .card .hl.ach li b{color:var(--text);font-weight:700}
 .card .lead-s.desc{font-weight:400;font-size:.95rem;line-height:1.55;color:var(--muted);margin:2px 0 16px}
 .card .lead-s.desc b{color:var(--text);font-weight:700}
+.card .shot img{object-fit:contain!important;object-position:center!important;background:#0b1713;cursor:zoom-in}
+.card:hover .shot img{transform:none!important}
+.lb{position:fixed;inset:0;z-index:9999;background:rgba(3,10,8,.92);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -855,7 +859,7 @@ html[dir="rtl"] .card .hl.ach li{padding-left:0;padding-right:22px}html[dir="rtl
               <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
               <span class="sw-dots"><i class="on"></i><i></i><i></i><i></i></span>
             </div>
-            <div class="body"><div class="kind">Web App · Apps Script</div><h3>Clothing Inventory Management System</h3><p class="lead-s desc">Stock web app for a care facility. Every issue is checked against the balance, so <b>no stock goes below zero</b>. Each employee has their own login and permissions, backed by <b>240+ automated tests</b> and a <b>5/5</b> client rating.</p><div class="tech"><span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Automated tests</span></div>
+            <div class="body"><div class="kind">Web App · Apps Script</div><h3>Clothing Inventory Management System</h3><p class="lead-s desc">Stock web app that replaced hand-kept records at a care facility. Staff see the live balance of every <b>item and size</b>, issuing above stock is <b>blocked</b>, each employee has their own <b>login and permissions</b>, and a <b>one-click check</b> proves every balance matches its movements. Rated <b>5/5</b>.</p><div class="tech"><span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Automated tests</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Clothing-Inventory-System" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
@@ -1335,6 +1339,12 @@ document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('
 </script>
 <script>
 (function(){var f=new URLSearchParams(location.search).get('f');if(f){var b=document.querySelector('#filters button[data-f="'+f+'"]');if(b)setTimeout(function(){b.click()},50);}})();
+</script>
+<script>
+(function(){var lb;function close(){if(lb){lb.remove();lb=null}}
+document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('.card .shot img');if(!im||e.target.closest('.sw-arrow'))return;
+close();lb=document.createElement('div');lb.className='lb';var i=document.createElement('img');i.src=im.currentSrc||im.src;i.alt=im.alt||'';lb.appendChild(i);lb.addEventListener('click',close);document.body.appendChild(lb)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
 </script>
 </body>
 </html>
