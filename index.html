@@ -280,14 +280,10 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
   animation:float 5s var(--ease) infinite;
 }
 .chip .d{width:8px;height:8px;border-radius:2px}
-.chip-1{top:4%;left:-9%;animation-delay:0s}
-.chip-2{top:42%;right:-13%;animation-delay:.8s}
-.chip-3{bottom:5%;left:-3%;animation-delay:1.6s}
-.chip-4{top:9%;right:-3%;animation-delay:.5s}
-.chip-5{top:50%;left:-16%;animation-delay:1.2s}
-.chip-6{bottom:11%;right:-9%;animation-delay:2s}
-.chip-7{top:-9%;left:30%;animation-delay:.3s}.chip-8{bottom:-12%;left:34%;animation-delay:1.1s}.chip-9{top:26%;left:-12%;animation-delay:1.7s}.chip-10{bottom:28%;right:-16%;animation-delay:2.2s}
-@media(max-width:900px){.chip-9,.chip-10{display:none}}
+.chip{translate:-50% -50%}
+.chip-7{top:-14%;left:50%}.chip-4{top:4.7%;left:94%}.chip-2{top:50%;left:112%}.chip-10{top:95.3%;left:94%}
+.chip-8{top:114%;left:50%}.chip-3{top:95.3%;left:6%}.chip-5{top:50%;left:-12%}.chip-1{top:4.7%;left:6%}
+@media(max-width:900px){.chip{font-size:.66rem;padding:6px 10px}.chip-7{top:-12%}.chip-4{left:94%}.chip-2{left:108%}.chip-10{left:94%}.chip-8{top:112%}.chip-3{left:6%}.chip-5{left:-8%}.chip-1{left:6%}}
 
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
@@ -684,9 +680,6 @@ html[data-theme="light"] .avatar .disk{background:radial-gradient(circle at 30% 
   .hero-meta .sep{display:none}
   .contact-methods{flex-direction:column;align-items:stretch}
   .footer-inner{flex-direction:column;text-align:center}
-  .chip-2{right:-4%}
-  .chip-4{right:0}
-  .chip-5,.chip-6{display:none}
 }
 @media(max-width:420px){
   .stat-cards{grid-template-columns:1fr}
@@ -840,7 +833,7 @@ html[data-theme="light"] .card .pr .a{color:#b45309}
       <span class="eyebrow">About Me</span>
       <h2 class="sec-title">Business data, <span class="grad-text">built to be used</span></h2>
       <p>I'm a <b>BI Developer and Data Analyst</b> based in Cairo. I work with companies and freelance clients across <b>investment, construction, healthcare and education</b>, starting from how the work really runs and then building what it needs: a Power BI dashboard, an Excel system, a web app or an automated report. I stay with each project from the first meeting to delivery.</p>
-      <p>Before BI I worked in payroll, so I know how messy real data gets and what a wrong number costs.</p>
+      <p>Before BI I handled payroll, where every number had to be exact and traceable. I bring that same discipline to dashboards and systems: validated inputs, reconciliation checks and audit trails, so the numbers can be trusted.</p>
       <div class="stat-cards ab-cards"><div class="stat reveal d1"><div class="num grad-text">24+</div><div class="lbl">Projects delivered to clients</div></div><div class="stat reveal d2"><div class="num grad-text">1,500+</div><div class="lbl">Employees' payroll data managed end-to-end</div></div><div class="stat reveal d3"><div class="num grad-text">Jul 2025</div><div class="lbl">Freelancing since</div></div></div>
       <div class="ab-exp"><div class="ab-row"><span class="when">Aug – Oct 2026</span><span><b>Power BI Developer</b> · Part-time contract · Arena, for Derayah Financial<small class="ab-sub">Sole Power BI developer on a Saudi brokerage's CRM sales dashboard.</small></span></div><div class="ab-row"><span class="when">Jul 2025 – Present</span><span><b>Freelance Data Analyst &amp; BI Developer</b> · Khamsat · Mostaql · Upwork<small class="ab-sub">Reports, analysis, dashboards and automation for 24+ client projects. Data I work with: payroll and attendance, HR records, CRM sales and leads, inventory, quality audits.</small></span></div><div class="ab-row"><span class="when">Mar – Jul 2025</span><span><b>BI Developer Intern</b> · ITI · Graduation project A+<small class="ab-sub">Intensive 4+ month BI track. Graduation project (A+): an exam management system with SSIS, SSRS and Power BI.</small></span></div><div class="ab-row"><span class="when">Aug 2024 – Jan 2025</span><span><b>Payroll Officer</b> · Needle Craft<small class="ab-sub">Payroll for 1,500+ employees; analysed attendance, overtime and leave data to cut calculation errors.</small></span></div><div class="ab-row"><span class="when">2019 – 2023</span><span><b>B.Sc. Computer &amp; Information Sciences</b> · Menoufia University<small class="ab-sub">GPA 3.38 / 4.0 · Graduation project A+.</small></span></div></div>
     </div>
