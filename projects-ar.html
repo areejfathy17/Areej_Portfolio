@@ -768,6 +768,12 @@ html[data-theme="light"] .card .pr .a{color:#b45309}
 @media(max-width:800px){.proj-grid{grid-template-columns:1fr!important}}
 html,body{overflow-x:clip}
 html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .hero .open-to b{color:#b45309}
+.card .lead-s.desc{font-weight:400;font-size:.95rem;line-height:1.55;color:var(--muted);margin:2px 0 16px}
+.card .lead-s.desc b{color:var(--text);font-weight:700}
+.card .shot img{object-fit:contain!important;object-position:center!important;background:#0b1713;cursor:zoom-in}
+.card:hover .shot img{transform:none!important}
+.lb{position:fixed;inset:0;z-index:9999;background:rgba(3,10,8,.92);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -830,7 +836,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <img src="assets/derayah-crm-full.jpg" alt="لوحة المبيعات الرقمية (بيانات تجريبية) داخل نظام CRM الخاص بالعميل" loading="lazy" onerror="this.remove()">
               <span class="sample-badge">بيانات تجريبية</span><span class="flag">عميل مؤسسي</span>
             </div>
-            <div class="body"><div class="kind">Power BI · SQL Server · على سيرفرات العميل</div><h3>لوحة تحليلات CRM والمبيعات الرقمية</h3><p class="lead-s">لوحة واحدة لفريق مبيعات CRM في دراية المالية.</p><div class="pr"><span>تحميل بيانات يستغرق 3–4 ساعات</span><span class="a">→</span><span><b>أقل من 10 دقائق، ويعمل على Power BI Report Server لدى العميل</b></span></div><ul class="hl"><li><b>4 ساعات → أقل من 10 دقائق</b> تحميل البيانات</li><li><b>+60</b> مقياس DAX</li><li><b>6</b> صفحات drill-through</li></ul><div class="tech"><span>Power BI</span><span>DAX</span><span>SQL Server</span><span>Power Query</span><span>Tabular Editor</span></div>
+            <div class="body"><div class="kind">Power BI · SQL Server · على سيرفرات العميل</div><h3>لوحة تحليلات CRM والمبيعات الرقمية</h3><p class="lead-s desc">لوحة مبيعات داخل نظام CRM لشركة وساطة سعودية، بنيتها من البداية للنهاية. خفّضت تحميل البيانات من <b>3–4 ساعات إلى أقل من 10 دقائق</b>، مع <b>أكثر من 60 مقياس DAX</b> و6 صفحات تفصيلية على خادم العميل نفسه.</p><div class="tech"><span>Power BI</span><span>DAX</span><span>SQL Server</span><span>Power Query</span><span>Tabular Editor</span></div>
               <div class="card-actions"><span class="pbtn pbtn-gh" style="cursor:default;opacity:.85">الكود غير منشور لأنه يخص العميل</span></div>
             </div>
           </article>
@@ -848,7 +854,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
               <span class="sw-dots"><i class="on"></i><i></i><i></i><i></i></span>
             </div>
-            <div class="body"><div class="kind">تطبيق ويب · Apps Script</div><h3>نظام إدارة مخزون الكسوة</h3><p class="lead-s">تطبيق ويب متعدد المستخدمين لمخزون منشأة رعاية على Google Sheets.</p><div class="pr"><span>مخزون موزع على نماذج Excel منفصلة</span><span class="a">→</span><span><b>نظام واحد متعدد المستخدمين مع فحص الأرصدة وسجل تدقيق</b></span></div><ul class="hl"><li><b>+240</b> اختبار آلي</li><li><b>أدوار</b> وصلاحيات</li><li><b>سجل تدقيق</b> وفحص الأرصدة</li></ul><div class="tech"><span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Automated tests</span></div>
+            <div class="body"><div class="kind">تطبيق ويب · Apps Script</div><h3>نظام إدارة مخزون الكسوة</h3><p class="lead-s desc">تطبيق ويب للمخزون حلّ محل السجلات اليدوية في منشأة رعاية. يرى الموظفون الرصيد الحي لكل <b>صنف ومقاس</b>، و<b>يُمنع</b> الصرف فوق الرصيد، ولكل موظف <b>دخوله وصلاحياته</b>، وفحص بضغطة واحدة يثبت تطابق كل رصيد مع حركته. تقييم <b>5/5</b>.</p><div class="tech"><span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Automated tests</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Clothing-Inventory-System" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
@@ -869,7 +875,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <button class="sw-arrow sw-next" aria-label="الصورة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
               <span class="sw-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
             </div>
-            <div class="body"><div class="kind">Excel · VBA · لوحة تحكم</div><h3>نظام إدارة شؤون الموظفين (Excel VBA)</h3><p class="lead-s">نظام موارد بشرية بـ Excel لجهة رعاية صحية.</p><div class="pr"><span>حالة الموظفين والمخالفات والإجازات متفرقة</span><span class="a">→</span><span><b>نظام واحد قابل للبحث مع تحقق من المدخلات وسجل تدقيق</b></span></div><ul class="hl"><li><b>3</b> نماذج VBA: الحالة والمخالفات والإجازات</li><li><b>سجل تدقيق</b> لكل تغيير</li><li><b>لوحة</b> حية حسب السنة</li></ul><div class="tech"><span>Excel</span><span>VBA</span><span>UserForms</span><span>Formulas</span></div>
+            <div class="body"><div class="kind">Excel · VBA · لوحة تحكم</div><h3>نظام إدارة شؤون الموظفين (Excel VBA)</h3><p class="lead-s desc">نظام موارد بشرية لجهة رعاية صحية. <b>3 نماذج</b> تحل محل الجداول المنفصلة للحالة والمخالفات والإجازات، مع <b>سجل تدقيق</b> لكل تعديل ولوحة حية حسب السنة.</p><div class="tech"><span>Excel</span><span>VBA</span><span>UserForms</span><span>Formulas</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Excel-VBA-HR-Management-System." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
@@ -893,7 +899,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
               <span class="sw-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             </div>
-            <div class="body"><div class="kind">Excel · VBA · Apps Script</div><h3>نظام الرواتب وتكاليف المشاريع (Excel + Google Apps Script)</h3><p class="lead-s">من جداول الحضور إلى الرواتب وتكاليف المشاريع وملفات الدفع.</p><div class="pr"><span>جداول حضور متفرقة</span><span class="a">→</span><span><b>الرواتب وتكاليف المشاريع وملفات الدفع بضغطة واحدة</b></span></div><ul class="hl"><li><b>6</b> نماذج Excel مع تحقق</li><li><b>9</b> فحوصات مطابقة</li><li><b>2</b> لوحتان (Power Pivot + DAX)</li></ul><div class="tech"><span>Excel</span><span>Power Pivot</span><span>VBA</span><span>DAX</span><span>Apps Script</span></div>
+            <div class="body"><div class="kind">Excel · VBA · Apps Script</div><h3>نظام الرواتب وتكاليف المشاريع (Excel + Google Apps Script)</h3><p class="lead-s desc">يحوّل جداول الحضور في المواقع إلى رواتب وتكاليف مشاريع. <b>6 نماذج</b> مع تحقق من الإدخال، و<b>9 فحوصات مطابقة</b>، وملفات الدفع للبنك والمحفظة والنقد بـ<b>ضغطة واحدة</b>.</p><div class="tech"><span>Excel</span><span>Power Pivot</span><span>VBA</span><span>DAX</span><span>Apps Script</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/workforce-payroll-cost-system-v2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
@@ -930,7 +936,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
               <span class="sw-dots"><i class="on"></i><i></i><i></i></span>
             </div>
-            <div class="body"><div class="kind">Excel · نظام مؤشرات الأداء</div><h3>نظام تقييم الأداء</h3><p class="lead-s">تقييم الأداء عبر أربعة أقسام.</p><ul class="hl"><li><b>4</b> أقسام</li><li><b>تتبع</b> آلي للأهداف</li><li><b>لوحات</b> إنجاز حية</li></ul><div class="tech"><span>Excel</span><span>Power Query</span><span>Data Model</span><span>Pivot Tables</span></div>
+            <div class="body"><div class="kind">Excel · نظام مؤشرات الأداء</div><h3>نظام تقييم الأداء</h3><p class="lead-s desc">متابعة الأداء لـ<b>4 أقسام</b> في لوحة واحدة. تُحسب النقاط المتبقية تلقائيًا ويتحدث كل شيء بتحديث واحد. تقييم العميل <b>5/5</b>.</p><div class="tech"><span>Excel</span><span>Power Query</span><span>Data Model</span><span>Pivot Tables</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Performance-Evaluation-System-Aramco" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
@@ -943,7 +949,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 3h3l2.4 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span>
               <img src="assets/proj-customer.png" alt="Customer orders and sales performance dashboard" loading="lazy" onerror="this.remove()">
             </div>
-            <div class="body"><div class="kind">Excel · الوقت الفعلي</div><h3>لوحة معلومات طلبات العملاء وأداء المبيعات</h3><p class="lead-s">تتبع المبيعات وطلبات العملاء مع إدخال بيانات موثّق.</p><ul class="hl"><li><b>أهداف</b> ومصادر العملاء المحتملين</li><li><b>مراحل</b> الصفقات</li><li><b>إدخال</b> بيانات موثّق</li></ul><div class="tech"><span>Excel</span><span>Power Query</span><span>Data Validation</span><span>Slicers</span></div>
+            <div class="body"><div class="kind">Excel · الوقت الفعلي</div><h3>لوحة معلومات طلبات العملاء وأداء المبيعات</h3><p class="lead-s desc">سجل مكالمات وأهداف لمندوب مبيعات تمويل. <b>6 مؤشرات</b> في صفحة واحدة (نسبة الاستجابة والإغلاق ومدة المكالمة) مع متابعة الأهداف اليومية والشهرية تلقائيًا. تقييم العميل <b>5/5</b>.</p><div class="tech"><span>Excel</span><span>Power Query</span><span>Data Validation</span><span>Slicers</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Customer-Orders-Sales-Performance-Dashboard-Excel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
@@ -956,7 +962,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 3h3l2.4 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span>
               <img src="assets/proj-quail.png" alt="Customer orders and sales performance dashboard" loading="lazy" onerror="this.remove()">
             </div>
-            <div class="body"><div class="kind">Excel · VBA · مشروع جماعي</div><h3>نظام إدارة مزرعة السمان</h3><p class="lead-s">مشروع فريق: تتبع الإنتاج في مزرعة سمان.</p><ul class="hl"><li><b>أتمتة</b> VBA</li><li><b>تنبيهات</b> تشغيلية</li><li><b>تقارير</b> للمتابعة</li></ul><div class="tech"><span>Excel</span><span>VBA</span><span>Advanced Formulas</span></div>
+            <div class="body"><div class="kind">Excel · VBA · مشروع جماعي</div><h3>نظام إدارة مزرعة السمان</h3><p class="lead-s desc">مشروع فريق: متابعة الإنتاج في مزرعة سمان باستخدام <b>Excel وVBA</b>، مع تنبيهات للعمليات اليومية وتقارير للمتابعة.</p><div class="tech"><span>Excel</span><span>VBA</span><span>Advanced Formulas</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-yt" href="https://www.youtube.com/watch?v=OzTsAJg9t_E" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.5 15.5v-7l6.5 3.5-6.5 3.5Z"/></svg><span>مشاهدة العرض</span></a>
               </div>
@@ -983,7 +989,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <button class="sw-arrow sw-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
               <span class="sw-dots"><i class="on"></i><i></i></span>
             </div>
-            <div class="body"><div class="kind">n8n · Python/Flask · دراسة حالة شخصية</div><h3>تذكير موعد صرف الأدوية للصيدلية (n8n + Flask)</h3><p class="lead-s">تذكيرات صرف الأدوية للصيدلية، آليًا عبر n8n.</p><ul class="hl"><li><b>كل ساعة</b> فحص</li><li><b>بريد واحد</b> لكل تذكير</li><li><b>إعادة</b> المحاولة عند الفشل</li></ul><div class="tech"><span>n8n</span><span>Python / Flask</span><span>REST API</span><span>Gmail</span><span>Excel</span><span>Cloudflare Tunnel</span></div>
+            <div class="body"><div class="kind">n8n · Python/Flask · دراسة حالة شخصية</div><h3>تذكير موعد صرف الأدوية للصيدلية (n8n + Flask)</h3><p class="lead-s desc">يرسل للصيدلية بريدًا تذكيريًا <b>قبل يومين</b> من كل موعد استلام. يفحص <b>كل ساعة</b>، ويعيد المحاولة عند فشل الإرسال، ويستدرك التذكيرات الفائتة خلال آخر <b>7 أيام</b>.</p><div class="tech"><span>n8n</span><span>Python / Flask</span><span>REST API</span><span>Gmail</span><span>Excel</span><span>Cloudflare Tunnel</span></div>
               <div class="card-actions"><a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/pharmacy-refill-reminder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5z"/></svg> GitHub</a></div>
             </div>
           </article>
@@ -998,7 +1004,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <span class="flag">تخرج · A+</span>
               <span class="sw-dots"><i class="on"></i><i></i></span>
             </div>
-            <div class="body"><div class="kind">SQL Server · متكامل</div><h3>نظام الامتحانات وذكاء الأعمال بمعهد ITI</h3><p class="lead-s">حل ذكاء أعمال كامل: مستودع بيانات وETL وتقارير ولوحات.</p><ul class="hl"><li><b>29</b> جدول SQL Server</li><li><b>+25</b> لوحة Power BI</li><li><b>A+</b> درجة التخرج</li></ul><div class="tech"><span>SQL Server</span><span>SSIS</span><span>SSRS</span><span>Power BI</span><span>ERD</span></div>
+            <div class="body"><div class="kind">SQL Server · متكامل</div><h3>نظام الامتحانات وذكاء الأعمال بمعهد ITI</h3><p class="lead-s desc">حل ذكاء أعمال متكامل بُني في فريق من أربعة: <b>29 جدولًا</b> و<b>90 إجراءً مخزنًا</b> في SQL Server، و<b>25 صفحة لوحة</b> في Power BI و6 تقارير SSRS. تقدير التخرج <b>A+</b>.</p><div class="tech"><span>SQL Server</span><span>SSIS</span><span>SSRS</span><span>Power BI</span><span>ERD</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/ITI-Examination-System" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
@@ -1014,7 +1020,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <span class="flag">Power BI</span>
               <span class="sw-dots"><i class="on"></i><i></i></span>
             </div>
-            <div class="body"><div class="kind">Power BI · الطيران</div><h3>لوحة معلومات عمليات الطيران وأداء الرحلات</h3><p class="lead-s">تحليل عمليات الطيران والتأخير في Power BI.</p><ul class="hl"><li><b>+1M</b> سجل رحلة</li><li><b>أسباب</b> التأخير</li><li><b>نموذج</b> نجمي</li></ul><div class="tech"><span>Power BI</span><span>DAX</span><span>Power Query (M)</span><span>Star Schema</span></div>
+            <div class="body"><div class="kind">Power BI · الطيران</div><h3>لوحة معلومات عمليات الطيران وأداء الرحلات</h3><p class="lead-s desc">لماذا تتأخر الرحلات أو تُلغى، عبر <b>1.04 مليون رحلة</b> و14 شركة طيران. <b>الطقس سبب 70%</b> من الإلغاءات، و56% من الرحلات كانت في موعدها.</p><div class="tech"><span>Power BI</span><span>DAX</span><span>Power Query (M)</span><span>Star Schema</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Airline-Operations-Flight-Performance-Dashboard-Power-BI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
@@ -1027,7 +1033,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 4-5"/></svg></span>
               <img src="assets/proj-tableau.png" alt="Tableau retail sales performance dashboard" loading="lazy" onerror="this.remove()">
             </div>
-            <div class="body"><div class="kind">Tableau · تجزئة</div><h3>لوحة معلومات أداء مبيعات المتجر الكبير (Superstore)</h3><p class="lead-s">لوحات Tableau للمبيعات والأرباح والمناطق.</p><ul class="hl"><li><b>مؤشرات</b> أداء رئيسية</li><li><b>الربح</b> حسب المنطقة</li><li><b>سلوك</b> العملاء</li></ul><div class="tech"><span>Tableau</span><span>Data Viz</span><span>KPI Design</span></div>
+            <div class="body"><div class="kind">Tableau · تجزئة</div><h3>لوحة معلومات أداء مبيعات المتجر الكبير (Superstore)</h3><p class="lead-s desc">مشروع تدريبي في Tableau على مبيعات بقيمة <b>2.30 مليون دولار</b>. يحقق الغرب <b>38% من الربح</b> ويحقق الوسط الأقل، والربع الرابع هو الذروة في كل سنة.</p><div class="tech"><span>Tableau</span><span>Data Viz</span><span>KPI Design</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Sales-Performance-Analysis-_Tableau-" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
                 <a class="pbtn pbtn-demo" href="https://public.tableau.com/app/profile/areej.fathy/viz/Finalproject_17464786574770/FinalDashboard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>عرض مباشر</span></a>
@@ -1040,7 +1046,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
             <div class="shot cv-excel">
               <img src="assets/proj-mobile-sales.png" alt="Mobile store sales dashboard" loading="lazy" onerror="this.remove()">
             </div>
-            <div class="body"><div class="kind">Excel · Power Query</div><h3>تحليل مبيعات متجر الهواتف المحمولة</h3><p class="lead-s">مشروع تدريبي: تحليل مبيعات متجر هواتف بـ Excel.</p><ul class="hl"><li><b>المبيعات</b> والربح وCOGS</li><li><b>هامش الربح %</b> مؤشرات</li><li><b>جداول</b> محورية</li></ul><div class="tech"><span>Excel</span><span>Power Query</span><span>Power Pivot</span></div>
+            <div class="body"><div class="kind">Excel · Power Query</div><h3>تحليل مبيعات متجر الهواتف المحمولة</h3><p class="lead-s desc">مشروع تدريبي: لوحة Excel على <b>3,000 سجل مبيعات</b> من 10 فروع، تعرض مبيعات <b>160 مليون جنيه</b> بهامش ربح <b>6.4%</b> مع فلاتر للسنة والمنطقة والفرع.</p><div class="tech"><span>Excel</span><span>Power Query</span><span>Power Pivot</span></div>
             <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Mobile-Store-Sales-Analysis-Excel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
@@ -1048,7 +1054,7 @@ html[data-theme="light"] .hero .open-to{color:#334155}html[data-theme="light"] .
 
           <!-- Market basket -->
           <article class="card reveal" data-cat="python">
-            <div class="body"><div class="kind">Python · تنقيب البيانات</div><h3>تحليل سلة السوق</h3><p class="lead-s">قواعد الارتباط (Apriori) على بيانات بقالة مصرية.</p><ul class="hl"><li><b>خوارزمية</b> Apriori</li><li><b>أنماط</b> الشراء المشترك</li><li><b>فرص</b> تجميع المنتجات</li></ul><div class="tech"><span>Python</span><span>Apriori</span><span>mlxtend</span><span>Association Rules</span></div>
+            <div class="body"><div class="kind">Python · تنقيب البيانات</div><h3>تحليل سلة السوق</h3><p class="lead-s desc">تمرين دراسي بخوارزمية Apriori على <b>20 سلة بقالة</b>. أفضل قاعدة: بطاطس ← دجاج بثقة <b>100%</b> ورفع <b>5×</b>. البيانات صغيرة، فالمشروع يوضح الطريقة.</p><div class="tech"><span>Python</span><span>Apriori</span><span>mlxtend</span><span>Association Rules</span></div>
               <div class="card-actions">
                 <a class="pbtn pbtn-gh" href="https://github.com/areejfathy17/Market-Basket-Analysis-project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.3.72-4-1.6-4-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.2.68.82.56A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
               </div>
@@ -1328,6 +1334,12 @@ document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('
 </script>
 <script>
 (function(){var f=new URLSearchParams(location.search).get('f');if(f){var b=document.querySelector('#filters button[data-f="'+f+'"]');if(b)setTimeout(function(){b.click()},50);}})();
+</script>
+<script>
+(function(){var lb;function close(){if(lb){lb.remove();lb=null}}
+document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('.card .shot img');if(!im||e.target.closest('.sw-arrow'))return;
+close();lb=document.createElement('div');lb.className='lb';var i=document.createElement('img');i.src=im.currentSrc||im.src;i.alt=im.alt||'';lb.appendChild(i);lb.addEventListener('click',close);document.body.appendChild(lb)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
 </script>
 </body>
 </html>
